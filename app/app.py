@@ -183,21 +183,17 @@ if not st.session_state.started:
     with left_col:
         st.markdown(
             """
-            <div style="padding: 12px 6px;">
+                        <div style="padding: 12px 6px;">
                 <div style="display:inline-block;background-color:#f3ece1;border:1px solid #d9cbb8;color:#0b3d59;font-weight:700;font-size:0.82rem;letter-spacing:0.06em;padding:5px 12px;border-radius:999px;margin-bottom:14px;">
                     EXPLAINABLE CLINICAL OPHTHALMOLOGY AI
                 </div>
-                <h1 style="color:#051c2c !important;font-size:3.1rem !important;line-height:1.12 !important;font-weight:800 !important;margin:0 0 16px 0 !important;">
+                <h1 style="color:#051c2c !important;font-size:4.2rem !important;line-height:1.05 !important;font-weight:800 !important;margin:0 0 16px 0 !important;">
                     RetinaCare AI
                 </h1>
-                <p style="color:#072538 !important;font-size:1.12rem !important;line-height:1.65 !important;margin-bottom:14px !important;">
-                    Early detection of <strong>Diabetic Retinopathy</strong> and calibrated <strong>Clinical Diabetes Risk Assessment</strong> powered by Explainable AI.
+                <p style="color:#072538 !important;font-size:1.18rem !important;line-height:1.55 !important;margin-bottom:26px !important;">
+                    Automated <strong>Diabetic Retinopathy</strong> grading and <strong>Clinical Diabetes Risk</strong> screening with Explainable AI.
                 </p>
-                <p style="color:#135d82 !important;font-size:0.98rem !important;line-height:1.6 !important;margin-bottom:24px !important;">
-                    Upload a retinal fundus scan for automated 5-stage ICDR grading with Grad-CAM lesion localization, or evaluate clinical metabolic biomarkers with transparent SHAP feature explanations.
-                </p>
-            </div>
-            """,
+            </div>""",
             unsafe_allow_html=True,
         )
         if st.button("Start Screening  →", use_container_width=False):
