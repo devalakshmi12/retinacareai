@@ -241,10 +241,11 @@ top_title_col, top_btn_col = st.columns([5.5, 1.1], vertical_alignment="center")
 with top_title_col:
     st.title("👁️ RetinaCare AI: Diabetic Retinopathy Screening & Clinical Risk Assessment")
     st.caption("Dual-module clinical decision support combining Explainable Retinal Fundus Screening and Calibrated Clinical Diabetes Risk Prediction.")
+def _go_home():
+    st.session_state.started = False
+
 with top_btn_col:
-    if st.button("← Home", use_container_width=True):
-        st.session_state.started = False
-        st.rerun()
+    st.button("? Home", key="back_to_home_btn", use_container_width=True, on_click=_go_home)
 tab1, tab2 = st.tabs([
     "👁️ Retinal Diabetic Retinopathy Screening",
     "🧪 Clinical Diabetes Risk Assessment",
