@@ -103,6 +103,34 @@ st.markdown("""
     .stApp p, .stApp span, .stApp label, .stApp li, .stApp small, .stCaption, [data-testid="stSidebar"] * { color: #072538 !important; }
     h1 { color: #051c2c !important; }
     h2, h3 { color: #0b3d59 !important; }
+    .stButton > button, [data-testid="stFileUploader"] button, [data-testid="stBaseButton-secondary"], [data-testid="baseButton-secondary"] { background-color: #0b3d59 !important; border: none !important; border-radius: 8px !important; }
+    .stButton > button *, [data-testid="stFileUploader"] button *, [data-testid="stBaseButton-secondary"] *, [data-testid="baseButton-secondary"] *, [data-testid="stFileUploader"] button svg { color: #faf6f0 !important; fill: #faf6f0 !important; font-weight: 600 !important; }
+    .stButton > button:hover, [data-testid="stFileUploader"] button:hover { background-color: #072538 !important; }
+    [data-testid="stFileUploader"] { background-color: #0b3d59 !important; border-radius: 10px !important; padding: 10px 12px !important; }
+    [data-testid="stFileUploader"] [data-testid="stWidgetLabel"], [data-testid="stFileUploader"] [data-testid="stWidgetLabel"] *, [data-testid="stFileUploader"] label, [data-testid="stFileUploader"] label * { color: #faf6f0 !important; font-weight: 600 !important; }
+    [data-testid="stFileUploader"] section { background-color: #f3ece1 !important; border: 1.5px dashed #0b3d59 !important; }
+    [data-testid="stFileUploader"] section span, [data-testid="stFileUploader"] section small { color: #072538 !important; }
+    [data-testid="stAlert"], div[role="alert"], .stAlert > div { background-color: #0b3d59 !important; border: 1.5px solid #072538 !important; border-radius: 10px !important; }
+    [data-testid="stAlert"] *, div[role="alert"] *, .stAlert * { color: #faf6f0 !important; }
+    div[data-baseweb="tab-list"] { background-color: #f3ece1 !important; border-radius: 10px; padding: 4px; border: 1px solid #d9cbb8; }
+    div[data-baseweb="tab-highlight"] { background-color: #0b3d59 !important; }
+    button[data-baseweb="tab"] * { color: #0b3d59 !important; font-weight: 600 !important; }
+    button[data-baseweb="tab"][aria-selected="true"] { background-color: #0b3d59 !important; border-radius: 8px !important; }
+    button[data-baseweb="tab"][aria-selected="true"] * { color: #faf6f0 !important; }
+    [data-testid="stMetric"] { background-color: #f3ece1 !important; border: 1px solid #d9cbb8; border-radius: 10px; padding: 10px 14px; }
+    [data-testid="stMetricLabel"] * { color: #135d82 !important; }
+    [data-testid="stMetricValue"] * { color: #072538 !important; }
+    input, select, textarea { background-color: #f3ece1 !important; color: #072538 !important; border-color: #d9cbb8 !important; }
+</style>
+""", unsafe_allow_html=True)
+
+st.markdown("""
+<style>
+    .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] { background-color: #faf6f0 !important; color: #072538 !important; }
+    [data-testid="stSidebar"] { background-color: #f3ece1 !important; border-right: 1px solid #d9cbb8; }
+    .stApp p, .stApp span, .stApp label, .stApp li, .stApp small, .stCaption, [data-testid="stSidebar"] * { color: #072538 !important; }
+    h1 { color: #051c2c !important; }
+    h2, h3 { color: #0b3d59 !important; }
     .stButton > button, [data-testid="stFileUploader"] button, [data-testid="baseButton-secondary"] { background-color: #0b3d59 !important; border: none !important; border-radius: 8px !important; }
     .stButton > button *, [data-testid="stFileUploader"] button *, [data-testid="baseButton-secondary"] * { color: #faf6f0 !important; font-weight: 600 !important; }
     .stButton > button:hover, [data-testid="stFileUploader"] button:hover { background-color: #072538 !important; }
