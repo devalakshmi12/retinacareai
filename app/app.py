@@ -109,7 +109,7 @@ st.markdown("""
     [data-testid="stFileUploader"] { background-color: #0b3d59 !important; border-radius: 10px !important; padding: 10px 12px !important; }
     [data-testid="stFileUploader"] [data-testid="stWidgetLabel"], [data-testid="stFileUploader"] [data-testid="stWidgetLabel"] *, [data-testid="stFileUploader"] label, [data-testid="stFileUploader"] label * { color: #faf6f0 !important; font-weight: 600 !important; }
     [data-testid="stFileUploader"] section { background-color: #f3ece1 !important; border: 1.5px dashed #0b3d59 !important; }
-    [data-testid="stFileUploader"] section span, [data-testid="stFileUploader"] section small { color: #072538 !important; }
+    [data-testid="stFileUploader"] section span:not(button span), [data-testid="stFileUploader"] section small { color: #072538 !important; } [data-testid="stFileUploader"] section button, [data-testid="stFileUploader"] section button * { color: #faf6f0 !important; fill: #faf6f0 !important; }
     [data-testid="stAlert"], div[role="alert"], .stAlert > div { background-color: #0b3d59 !important; border: 1.5px solid #072538 !important; border-radius: 10px !important; }
     [data-testid="stAlert"] *, div[role="alert"] *, .stAlert * { color: #faf6f0 !important; }
     div[data-baseweb="tab-list"] { background-color: #f3ece1 !important; border-radius: 10px; padding: 4px; border: 1px solid #d9cbb8; }
@@ -137,7 +137,7 @@ st.markdown("""
     [data-testid="stFileUploader"] { background-color: #0b3d59 !important; border-radius: 10px !important; padding: 8px !important; }
     [data-testid="stFileUploader"] > label, [data-testid="stFileUploader"] > label * { color: #faf6f0 !important; font-weight: 600 !important; }
     [data-testid="stFileUploader"] section { background-color: #f3ece1 !important; border: 1.5px dashed #0b3d59 !important; }
-    [data-testid="stFileUploader"] section span, [data-testid="stFileUploader"] section small { color: #072538 !important; }
+    [data-testid="stFileUploader"] section span:not(button span), [data-testid="stFileUploader"] section small { color: #072538 !important; } [data-testid="stFileUploader"] section button, [data-testid="stFileUploader"] section button * { color: #faf6f0 !important; fill: #faf6f0 !important; }
     [data-testid="stAlert"], div[role="alert"], .stAlert > div { background-color: #0b3d59 !important; border: 1.5px solid #072538 !important; border-radius: 10px !important; }
     [data-testid="stAlert"] *, div[role="alert"] *, .stAlert * { color: #faf6f0 !important; }
     div[data-baseweb="tab-list"] { background-color: #f3ece1 !important; border-radius: 10px; padding: 4px; border: 1px solid #d9cbb8; }
