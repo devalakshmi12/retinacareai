@@ -96,64 +96,6 @@ with st.sidebar:
 
 st.markdown('<style>.block-container, [data-testid="stMainBlockContainer"] { max-width: 1300px !important; } [data-testid="stImage"] img { width: 100% !important; height: auto !important; } .stApp { background: linear-gradient(135deg, #0a192f 0%, #112240 50%, #0d254c 100%) !important; } [data-testid="stSidebar"] { background-color: #071324 !important; border-right: 1px solid #0b3d59 !important; } h1, h2, h3 { color: #38bdf8 !important; } [data-testid="stFileUploader"] { max-width: 440px; border: 1px dashed #38bdf8 !important; background-color: #112240 !important; border-radius: 10px; } [data-testid="stAlert"], div[data-testid="stLayoutWrapper"]:has(> div[style*="border"]), div[data-testid="stVerticalBlock"] > div[style*="border"] { max-width: 520px !important; background-color: #112240 !important; border-color: #2563eb !important; }</style>', unsafe_allow_html=True)
 
-st.title("👁️ RetinaCare AI: An Explainable AI-Based Framework for Diabetic Retinopathy Screening and Clinical Diabetes Risk Assessment")
-st.caption("Dual-module clinical decision support combining Explainable Retinal Fundus Screening and Calibrated Clinical Diabetes Risk Prediction.")
-
-
-
-st.title("👁️ RetinaCare AI: An Explainable AI-Based Framework for Diabetic Retinopathy Screening and Clinical Diabetes Risk Assessment")
-st.caption("Dual-module clinical decision support combining Explainable Retinal Fundus Screening and Calibrated Clinical Diabetes Risk Prediction.")
-
-
-
-st.title("👁️ RetinaCare AI: An Explainable AI-Based Framework for Diabetic Retinopathy Screening and Clinical Diabetes Risk Assessment")
-st.caption("Dual-module clinical decision support combining Explainable Retinal Fundus Screening and Calibrated Clinical Diabetes Risk Prediction.")
-
-
-
-st.title("👁️ RetinaCare AI: An Explainable AI-Based Framework for Diabetic Retinopathy Screening and Clinical Diabetes Risk Assessment")
-st.caption("Dual-module clinical decision support combining Explainable Retinal Fundus Screening and Calibrated Clinical Diabetes Risk Prediction.")
-
-st.markdown("""
-<style>
-    .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] { background-color: #faf6f0 !important; color: #072538 !important; }
-    [data-testid="stSidebar"] { background-color: #dbeafe !important; border-right: 1px solid #93c5fd; }
-    .stApp p, .stApp span, .stApp label, .stApp div, .stApp li, .stApp small, .stCaption, [data-testid="stSidebar"] * { color: #072538 !important; }
-    h1 { color: #172554 !important; }
-    h2, h3 { color: #0b3d59 !important; }
-    .stButton > button { background-color: #0b3d59 !important; border: none !important; border-radius: 8px !important; }
-    .stButton > button p, .stButton > button span { color: #faf6f0 !important; font-weight: 600 !important; }
-    .stButton > button:hover { background-color: #1e40af !important; }
-    div[data-baseweb="tab-list"] { background-color: #dbeafe !important; border-radius: 10px; padding: 4px; border: 1px solid #93c5fd; }
-    button[data-baseweb="tab"] p { color: #1e40af !important; font-weight: 600 !important; }
-    button[data-baseweb="tab"][aria-selected="true"] { background-color: #0b3d59 !important; border-radius: 8px !important; }
-    button[data-baseweb="tab"][aria-selected="true"] p { color: #faf6f0 !important; }
-    [data-testid="stMetric"] { background-color: #eff6ff !important; border: 1px solid #93c5fd; border-radius: 10px; padding: 10px 14px; }
-    [data-testid="stMetricLabel"] p { color: #0369a1 !important; }
-    [data-testid="stMetricValue"] div { color: #0b3d59 !important; }
-    [data-testid="stFileUploader"] section { background-color: #eff6ff !important; border: 1.5px dashed #3b82f6 !important; }
-    input, select, textarea { background-color: #eff6ff !important; color: #072538 !important; border-color: #93c5fd !important; }
-</style>
-""", unsafe_allow_html=True)
-
-st.title("👁️ RetinaCare AI: An Explainable AI-Based Framework for Diabetic Retinopathy Screening and Clinical Diabetes Risk Assessment")
-st.caption("Dual-module clinical decision support combining Explainable Retinal Fundus Screening and Calibrated Clinical Diabetes Risk Prediction.")
-
-st.markdown("""
-<style>
-    .stApp { background-color: #faf6f0; color: #072538; }
-    [data-testid="stSidebar"] { background-color: #eff6ff; border-right: 1px solid #bfdbfe; }
-    [data-testid="stSidebar"] * { color: #072538 !important; }
-    h1, h2, h3 { color: #072538 !important; }
-    .stButton > button { background-color: #0b3d59 !important; color: #ffffff !important; border: none !important; border-radius: 8px !important; }
-    .stButton > button:hover { background-color: #1e40af !important; }
-    div[data-baseweb="tab-list"] { background-color: #eff6ff; border-radius: 10px; padding: 4px; border: 1px solid #bfdbfe; }
-    button[data-baseweb="tab"] { color: #072538 !important; font-weight: 600 !important; }
-    button[data-baseweb="tab"][aria-selected="true"] { background-color: #0b3d59 !important; color: #ffffff !important; border-radius: 8px !important; }
-    [data-testid="stMetric"] { background-color: #ffffff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 10px 14px; }
-    [data-testid="stMetricValue"] { color: #0b3d59 !important; }
-</style>
-""", unsafe_allow_html=True)
 st.markdown("""
 <style>
     .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] { background-color: #faf6f0 !important; color: #072538 !important; }
@@ -172,30 +114,14 @@ st.markdown("""
     [data-testid="stMetricLabel"] p { color: #135d82 !important; }
     [data-testid="stMetricValue"] div { color: #072538 !important; }
     [data-testid="stFileUploader"] section { background-color: #f3ece1 !important; border: 1.5px dashed #0b3d59 !important; }
+    [data-testid="stAlert"], div[role="alert"] { background-color: #f3ece1 !important; border: 1.5px solid #0b3d59 !important; border-radius: 10px !important; color: #072538 !important; }
+    [data-testid="stAlert"] p, [data-testid="stAlert"] strong, div[role="alert"] * { color: #072538 !important; }
     input, select, textarea { background-color: #f3ece1 !important; color: #072538 !important; border-color: #d9cbb8 !important; }
 </style>
 """, unsafe_allow_html=True)
-st.markdown("""
-<style>
-    .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] { background-color: #faf6f0 !important; color: #072538 !important; }
-    [data-testid="stSidebar"] { background-color: #f3ece1 !important; border-right: 1px solid #d9cbb8; }
-    .stApp p, .stApp span, .stApp label, .stApp div, .stApp li, .stApp small, .stCaption, [data-testid="stSidebar"] * { color: #072538 !important; }
-    h1 { color: #051c2c !important; }
-    h2, h3 { color: #0b3d59 !important; }
-    .stButton > button { background-color: #0b3d59 !important; border: none !important; border-radius: 8px !important; }
-    .stButton > button p, .stButton > button span { color: #faf6f0 !important; font-weight: 600 !important; }
-    .stButton > button:hover { background-color: #072538 !important; }
-    div[data-baseweb="tab-list"] { background-color: #f3ece1 !important; border-radius: 10px; padding: 4px; border: 1px solid #d9cbb8; }
-    button[data-baseweb="tab"] p { color: #0b3d59 !important; font-weight: 600 !important; }
-    button[data-baseweb="tab"][aria-selected="true"] { background-color: #0b3d59 !important; border-radius: 8px !important; }
-    button[data-baseweb="tab"][aria-selected="true"] p { color: #faf6f0 !important; }
-    [data-testid="stMetric"] { background-color: #f3ece1 !important; border: 1px solid #d9cbb8; border-radius: 10px; padding: 10px 14px; }
-    [data-testid="stMetricLabel"] p { color: #135d82 !important; }
-    [data-testid="stMetricValue"] div { color: #072538 !important; }
-    [data-testid="stFileUploader"] section { background-color: #f3ece1 !important; border: 1.5px dashed #0b3d59 !important; }
-    input, select, textarea { background-color: #f3ece1 !important; color: #072538 !important; border-color: #d9cbb8 !important; }
-</style>
-""", unsafe_allow_html=True)
+
+st.title("👁️ RetinaCare AI: An Explainable AI-Based Framework for Diabetic Retinopathy Screening and Clinical Diabetes Risk Assessment")
+st.caption("Dual-module clinical decision support combining Explainable Retinal Fundus Screening and Calibrated Clinical Diabetes Risk Prediction.")
 tab1, tab2 = st.tabs([
     "👁️ Retinal Diabetic Retinopathy Screening",
     "🧪 Clinical Diabetes Risk Assessment",
