@@ -94,7 +94,6 @@ with st.sidebar:
     st.divider()
     st.caption('Clinical Note: Grades 1–3 represent Non-Proliferative DR (NPDR); Grade 4 represents advanced Proliferative DR (PDR).')
 
-st.markdown('<style>.block-container, [data-testid="stMainBlockContainer"] { max-width: 1300px !important; } [data-testid="stImage"] img { width: 100% !important; height: auto !important; } .stApp { background: linear-gradient(135deg, #0a192f 0%, #112240 50%, #0d254c 100%) !important; } [data-testid="stSidebar"] { background-color: #071324 !important; border-right: 1px solid #0b3d59 !important; } h1, h2, h3 { color: #38bdf8 !important; } [data-testid="stFileUploader"] { max-width: 440px; border: 1px dashed #38bdf8 !important; background-color: #112240 !important; border-radius: 10px; } [data-testid="stAlert"], div[data-testid="stLayoutWrapper"]:has(> div[style*="border"]), div[data-testid="stVerticalBlock"] > div[style*="border"] { max-width: 520px !important; background-color: #112240 !important; border-color: #2563eb !important; }</style>', unsafe_allow_html=True)
 
 st.markdown("""
 <style>
@@ -233,7 +232,10 @@ with tab1:
                 with st.container(border=True):
                     st.markdown(f"**{label}:** {value}")
 
-            getattr(st, level)(f"**{title}**\n\n{lesion_msg}\n\n**Screening Recommendation:** {rec_msg}")
+            if cid == 0:
+                st.markdown(f'<div style="background-color:#dcfce7;border:1.5px solid #16a34a;border-radius:10px;padding:16px 18px;max-width:540px;margin:8px 0 14px 0;"><div style="color:#14532d;font-weight:700;font-size:1.05rem;margin-bottom:8px;">✅ {title}</div><div style="color:#14532d;margin-bottom:10px;">{lesion_msg}</div><div style="color:#14532d;"><strong>Screening Recommendation:</strong> {rec_msg}</div></div>', unsafe_allow_html=True)
+            else:
+                st.markdown(f'<div style="background-color:#fee2e2;border:1.5px solid #dc2626;border-radius:10px;padding:16px 18px;max-width:540px;margin:8px 0 14px 0;"><div style="color:#7f1d1d;font-weight:700;font-size:1.05rem;margin-bottom:8px;">⚠️ {title}</div><div style="color:#7f1d1d;margin-bottom:10px;">{lesion_msg}</div><div style="color:#7f1d1d;"><strong>Screening Recommendation:</strong> {rec_msg}</div></div>', unsafe_allow_html=True)
 
             make_gradcam(config_path, checkpoint_path, str(img_path), str(cam_path), cid)
             region_count = circle_suspicious_regions(img_path, cam_path, circled_path)
