@@ -204,9 +204,6 @@ if not st.session_state.started:
             st.session_state.started = True
             st.rerun()
     with right_col:
-        st.markdown(
-            unsafe_allow_html=True,
-        )
         _hero_img = Path(__file__).resolve().parent / "assets" / "eye_hero.png"; st.image(str(_hero_img) if _hero_img.exists() else "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Human_eye_with_blood_vessels.jpg/640px-Human_eye_with_blood_vessels.jpg", use_container_width=True)
         
     st.stop()
