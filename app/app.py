@@ -174,8 +174,81 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-st.title("👁️ RetinaCare AI: An Explainable AI-Based Framework for Diabetic Retinopathy Screening and Clinical Diabetes Risk Assessment")
-st.caption("Dual-module clinical decision support combining Explainable Retinal Fundus Screening and Calibrated Clinical Diabetes Risk Prediction.")
+if "started" not in st.session_state:
+    st.session_state.started = False
+
+if not st.session_state.started:
+    st.markdown("<div style='height: 18px;'></div>", unsafe_allow_html=True)
+    left_col, right_col = st.columns([1.15, 1.0], gap="large", vertical_alignment="center")
+    with left_col:
+        st.markdown(
+            """
+            <div style="padding: 12px 6px;">
+                <div style="display:inline-block;background-color:#f3ece1;border:1px solid #d9cbb8;color:#0b3d59;font-weight:700;font-size:0.82rem;letter-spacing:0.06em;padding:5px 12px;border-radius:999px;margin-bottom:14px;">
+                    EXPLAINABLE CLINICAL OPHTHALMOLOGY AI
+                </div>
+                <h1 style="color:#051c2c !important;font-size:3.1rem !important;line-height:1.12 !important;font-weight:800 !important;margin:0 0 16px 0 !important;">
+                    RetinaCare AI
+                </h1>
+                <p style="color:#072538 !important;font-size:1.12rem !important;line-height:1.65 !important;margin-bottom:14px !important;">
+                    Early detection of <strong>Diabetic Retinopathy</strong> and calibrated <strong>Clinical Diabetes Risk Assessment</strong> powered by Explainable AI.
+                </p>
+                <p style="color:#135d82 !important;font-size:0.98rem !important;line-height:1.6 !important;margin-bottom:24px !important;">
+                    Upload a retinal fundus scan for automated 5-stage ICDR grading with Grad-CAM lesion localization, or evaluate clinical metabolic biomarkers with transparent SHAP feature explanations.
+                </p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+        if st.button("Start Screening  →", use_container_width=False):
+            st.session_state.started = True
+            st.rerun()
+    with right_col:
+        st.markdown(
+            '<div style="background-color:#f3ece1;border:1.5px solid #d9cbb8;border-radius:18px;padding:14px;box-shadow:0 10px 28px rgba(7,37,56,0.08);">',
+            unsafe_allow_html=True,
+        )
+        st.image("app/assets/eye_hero.png", use_container_width=True)
+        st.markdown("</div>", unsafe_allow_html=True)
+    st.stop()
+
+st.markdown("""
+<style>
+    .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] { background-color: #ffffff !important; color: #072538 !important; }
+    [data-testid="stSidebar"] { background-color: #f8fafc !important; border-right: 1px solid #cbd5e1 !important; }
+    .stApp p, .stApp span, .stApp label, .stApp li, .stApp small, .stCaption, [data-testid="stSidebar"] * { color: #072538 !important; }
+    h1 { color: #051c2c !important; }
+    h2, h3 { color: #0b3d59 !important; }
+    .stButton > button, [data-testid="stFileUploader"] button, [data-testid="stBaseButton-secondary"], [data-testid="baseButton-secondary"] { background-color: #0b3d59 !important; border: none !important; border-radius: 8px !important; }
+    .stButton > button *, [data-testid="stFileUploader"] button *, [data-testid="stBaseButton-secondary"] *, [data-testid="baseButton-secondary"] *, [data-testid="stFileUploader"] button svg { color: #ffffff !important; fill: #ffffff !important; font-weight: 600 !important; }
+    .stButton > button:hover, [data-testid="stFileUploader"] button:hover { background-color: #072538 !important; }
+    [data-testid="stFileUploader"] { background-color: #0b3d59 !important; border-radius: 10px !important; padding: 10px 12px !important; }
+    [data-testid="stFileUploader"] [data-testid="stWidgetLabel"], [data-testid="stFileUploader"] [data-testid="stWidgetLabel"] *, [data-testid="stFileUploader"] label, [data-testid="stFileUploader"] label * { color: #ffffff !important; font-weight: 600 !important; }
+    [data-testid="stFileUploader"] section { background-color: #f8fafc !important; border: 1.5px dashed #0b3d59 !important; }
+    [data-testid="stFileUploader"] section span:not(button span), [data-testid="stFileUploader"] section small { color: #072538 !important; }
+    [data-testid="stFileUploader"] section button, [data-testid="stFileUploader"] section button * { color: #ffffff !important; fill: #ffffff !important; }
+    [data-testid="stAlert"], div[role="alert"], .stAlert > div { background-color: #0b3d59 !important; border: 1.5px solid #072538 !important; border-radius: 10px !important; }
+    .stApp [data-testid="stAlert"] *, .stApp [data-testid="stAlertContainer"] *, .stApp div[role="alert"] *, .stApp [data-testid="stAlert"] p, .stApp [data-testid="stAlert"] strong, .stApp [data-testid="stAlertContainer"] p, .stApp [data-testid="stAlertContainer"] strong { color: #ffffff !important; }
+    div[data-baseweb="tab-list"] { background-color: #f1f5f9 !important; border-radius: 10px; padding: 4px; border: 1px solid #cbd5e1 !important; }
+    div[data-baseweb="tab-highlight"] { background-color: #0b3d59 !important; }
+    button[data-baseweb="tab"] * { color: #0b3d59 !important; font-weight: 600 !important; }
+    button[data-baseweb="tab"][aria-selected="true"] { background-color: #0b3d59 !important; border-radius: 8px !important; }
+    button[data-baseweb="tab"][aria-selected="true"] * { color: #ffffff !important; }
+    [data-testid="stMetric"] { background-color: #f8fafc !important; border: 1px solid #cbd5e1 !important; border-radius: 10px; padding: 10px 14px; }
+    [data-testid="stMetricLabel"] * { color: #135d82 !important; }
+    [data-testid="stMetricValue"] * { color: #072538 !important; }
+    input, select, textarea { background-color: #f8fafc !important; color: #072538 !important; border-color: #cbd5e1 !important; }
+</style>
+""", unsafe_allow_html=True)
+
+top_title_col, top_btn_col = st.columns([5.5, 1.1], vertical_alignment="center")
+with top_title_col:
+    st.title("👁️ RetinaCare AI: Diabetic Retinopathy Screening & Clinical Risk Assessment")
+    st.caption("Dual-module clinical decision support combining Explainable Retinal Fundus Screening and Calibrated Clinical Diabetes Risk Prediction.")
+with top_btn_col:
+    if st.button("← Home", use_container_width=True):
+        st.session_state.started = False
+        st.rerun()
 tab1, tab2 = st.tabs([
     "👁️ Retinal Diabetic Retinopathy Screening",
     "🧪 Clinical Diabetes Risk Assessment",
@@ -255,8 +328,8 @@ with tab1:
             stage_names = ["No DR", "Mild", "Moderate", "Severe", "Proliferative DR"]
             stage_vals = [float(probs.get(s, 0.0)) * 100.0 for s in stage_names]
             stage_colors = ["#5fa8c9", "#2c7da0", "#135d82", "#0b3d59", "#072538"]
-            fig, ax = plt.subplots(figsize=(8, 3.2), facecolor="#f3ece1")
-            ax.set_facecolor("#f3ece1")
+            fig, ax = plt.subplots(figsize=(8, 3.2), facecolor="#ffffff")
+            ax.set_facecolor("#ffffff")
             bars = ax.barh(stage_names[::-1], stage_vals[::-1], color=stage_colors[::-1], height=0.55)
             ax.set_xlim(0, 112)
             ax.set_xlabel("Model Confidence (%)", color="#072538", fontsize=10)
@@ -286,7 +359,7 @@ with tab1:
                         _cm = _np.array(_d["confusion_matrix"])
                 except Exception:
                     pass
-    _cmap = _LSC.from_list("retinacare_blue", ["#f3ece1", "#6ea4bf", "#0d4766", "#072538"])
+    _cmap = _LSC.from_list("retinacare_blue", ["#f1f5f9", "#6ea4bf", "#0d4766", "#072538"])
     _fig, _ax = _plt.subplots(figsize=(3.2, 2.5))
     _fig.patch.set_alpha(0.0); _ax.patch.set_alpha(0.0)
     _im = _ax.imshow(_cm, cmap=_cmap)
@@ -385,7 +458,7 @@ with tab2:
             ordered_vals = [shap_vals[i] for i in order]
             bar_colors = ["#ef4444" if v > 0 else "#22c55e" for v in ordered_vals]
 
-            fig2, ax2 = plt.subplots(figsize=(8, 3.8), facecolor="#f3ece1")
+            fig2, ax2 = plt.subplots(figsize=(8, 3.8), facecolor="#ffffff")
             ax2.set_facecolor("#0e1117")
             bars2 = ax2.barh(ordered_labels[::-1], ordered_vals[::-1], color=bar_colors[::-1], height=0.55)
             ax2.axvline(0, color="#6b7280", linestyle="--", linewidth=1)
@@ -413,7 +486,7 @@ with tab2:
     from matplotlib.colors import LinearSegmentedColormap as _LSC2
     _c_labels = ["No Diabetes", "Diabetic"]
     _c_cm = _np2.array([[88, 12], [16, 38]])
-    _c_cmap = _LSC2.from_list("retinacare_risk_blue", ["#f3ece1", "#6ea4bf", "#0d4766", "#072538"])
+    _c_cmap = _LSC2.from_list("retinacare_risk_blue", ["#f1f5f9", "#6ea4bf", "#0d4766", "#072538"])
     _c_fig, _c_ax = _plt2.subplots(figsize=(2.8, 2.2))
     _c_fig.patch.set_alpha(0.0); _c_ax.patch.set_alpha(0.0)
     _c_im = _c_ax.imshow(_c_cm, cmap=_c_cmap)
