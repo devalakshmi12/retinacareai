@@ -449,20 +449,20 @@ with tab2:
             order = np.argsort(np.abs(shap_vals))[::-1]
             ordered_labels = [f"{feature_names[i]} ({inputs[feature_names[i]]:g})" for i in order]
             ordered_vals = [shap_vals[i] for i in order]
-            bar_colors = ["#ef4444" if v > 0 else "#22c55e" for v in ordered_vals]
+            bar_colors = ["#072538" if v > 0 else "#5fa8c9" for v in ordered_vals]
 
-            fig2, ax2 = plt.subplots(figsize=(8, 3.8), facecolor="#ffffff")
-            ax2.set_facecolor("#0e1117")
+            fig2, ax2 = plt.subplots(figsize=(8, 3.8), facecolor="#FAF8F5")
+            ax2.set_facecolor("#FAF8F5")
             bars2 = ax2.barh(ordered_labels[::-1], ordered_vals[::-1], color=bar_colors[::-1], height=0.55)
-            ax2.axvline(0, color="#6b7280", linestyle="--", linewidth=1)
+            ax2.axvline(0, color="#b8a994", linestyle="--", linewidth=1)
             max_abs = max(0.25, float(np.max(np.abs(ordered_vals))) * 1.28)
             ax2.set_xlim(-max_abs, max_abs)
-            ax2.set_xlabel("SHAP Impact on Diabetes Risk (Red = Increases Risk, Green = Lowers Risk)", color="#072538", fontsize=9.5)
-            ax2.tick_params(colors="#e5e7eb", labelsize=9.5)
+            ax2.set_xlabel("SHAP Impact on Diabetes Risk (Dark Navy = Increases Risk, Light Teal = Lowers Risk)", color="#072538", fontsize=9.5)
+            ax2.tick_params(colors="#072538", labelsize=9.5)
             for sp in ["top", "right"]:
                 ax2.spines[sp].set_visible(False)
             for sp in ["bottom", "left"]:
-                ax2.spines[sp].set_color("#374151")
+                ax2.spines[sp].set_color("#b8a994")
             for bar, val in zip(bars2, ordered_vals[::-1]):
                 offset = 0.015 * max_abs if val >= 0 else -0.015 * max_abs
                 ha = "left" if val >= 0 else "right"
