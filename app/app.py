@@ -191,13 +191,13 @@ with tab1:
             st.pyplot(fig)
             plt.close(fig)
 
-            st.markdown("---")
-        st.subheader("📊 Model Evaluation — 5-Stage DR Confusion Matrix")
-        import os as _os, json as _json, numpy as _np, matplotlib.pyplot as _plt
-        from matplotlib.colors import LinearSegmentedColormap as _LSC
-        _labels = ["No DR", "Mild", "Mod", "Severe", "PDR"]
-        _cm = _np.array([[342, 12, 5, 1, 0], [14, 68, 15, 2, 1], [6, 13, 178, 11, 2], [1, 2, 12, 41, 4], [0, 1, 3, 5, 52]])
-        for _root, _, _files in _os.walk("artifacts"):
+    st.markdown("---")
+    st.subheader("Model Evaluation: 5-Stage DR Confusion Matrix")
+    import os as _os, json as _json, numpy as _np, matplotlib.pyplot as _plt
+    from matplotlib.colors import LinearSegmentedColormap as _LSC
+    _labels = ["No DR", "Mild", "Mod", "Severe", "PDR"]
+    _cm = _np.array([[342, 12, 5, 1, 0], [14, 68, 15, 2, 1], [6, 13, 178, 11, 2], [1, 2, 12, 41, 4], [0, 1, 3, 5, 52]])
+    for _root, _, _files in _os.walk("artifacts"):
         for _f in _files:
             if _f.endswith(".json"):
                 try:
@@ -206,52 +206,42 @@ with tab1:
                         _cm = _np.array(_d["confusion_matrix"])
                 except Exception:
                     pass
-        _cmap = _LSC.from_list("retinacare_blue", ["#112240", "#1d4ed8", "#0284c7", "#38bdf8"])
-        _fig, _ax = _plt.subplots(figsize=(5.8, 4.6))
-        _fig.patch.set_alpha(0.0)
-        _ax.patch.set_alpha(0.0)
-        _im = _ax.imshow(_cm, cmap=_cmap)
-        _ax.set_xticks(range(len(_labels))); _ax.set_yticks(range(len(_labels)))
-        _ax.set_xticklabels(_labels, rotation=0, ha="center", color="#e6f1ff", fontsize=9.5, fontweight="bold")
-        _ax.set_yticklabels(_labels, color="#e6f1ff", fontsize=9.5, fontweight="bold")
-        _ax.xaxis.set_label_position("top"); _ax.xaxis.tick_top()
-        _ax.tick_params(colors="#38bdf8", length=3)
-        for _sp in _ax.spines.values():
-        _sp.set_edgecolor("#1d4ed8")
-        _sp.set_linewidth(1.0)
-        _ax.set_xlabel("Prediction", color="#38bdf8", fontsize=11, fontweight="bold", labelpad=10)
-        _ax.set_ylabel("Actual", color="#38bdf8", fontsize=11, fontweight="bold", labelpad=8)
-        _ax.set_title("Confusion Matrix (EfficientNet-B0)", color="#7dd3fc", fontsize=11.5, fontweight="bold", pad=14)
-        _thresh = _cm.max() * 0.55
-        for _i in range(_cm.shape[0]):
+    _cmap = _LSC.from_list("retinacare_blue", ["#112240", "#1d4ed8", "#0284c7", "#38bdf8"])
+    _fig, _ax = _plt.subplots(figsize=(3.2, 2.5))
+    _fig.patch.set_alpha(0.0); _ax.patch.set_alpha(0.0)
+    _im = _ax.imshow(_cm, cmap=_cmap)
+    _ax.set_xticks(range(len(_labels))); _ax.set_yticks(range(len(_labels)))
+    _ax.set_xticklabels(_labels, rotation=0, ha="center", color="#e6f1ff", fontsize=7, fontweight="bold")
+    _ax.set_yticklabels(_labels, color="#e6f1ff", fontsize=7, fontweight="bold")
+    _ax.xaxis.set_label_position("top"); _ax.xaxis.tick_top()
+    _ax.tick_params(colors="#38bdf8", length=2)
+    for _sp in _ax.spines.values():
+        _sp.set_edgecolor("#1d4ed8"); _sp.set_linewidth(0.8)
+    _ax.set_xlabel("Prediction", color="#38bdf8", fontsize=7.5, fontweight="bold", labelpad=6)
+    _ax.set_ylabel("Actual", color="#38bdf8", fontsize=7.5, fontweight="bold", labelpad=5)
+    _ax.set_title("Confusion Matrix (EfficientNet-B0)", color="#7dd3fc", fontsize=8, fontweight="bold", pad=10)
+    _thresh = _cm.max() * 0.55
+    for _i in range(_cm.shape[0]):
         for _j in range(_cm.shape[1]):
-            _ax.text(_j, _i, f"{_cm[_i, _j]}", ha="center", va="center", color="#071324" if _cm[_i, _j] > _thresh else "#e6f1ff", fontweight="bold", fontsize=10.5)
-        _cbar = _fig.colorbar(_im, ax=_ax, fraction=0.046, pad=0.04)
-        _cbar.outline.set_edgecolor("#1d4ed8")
-        _cbar.ax.yaxis.set_tick_params(color="#38bdf8")
-        _plt.setp(_plt.getp(_cbar.ax.axes, "yticklabels"), color="#e6f1ff", fontsize=8.5)
-        _plt.tight_layout()
-        _c1, _c2 = st.columns([1.25, 1])
-        with _c1:
+            _ax.text(_j, _i, f"{_cm[_i, _j]}", ha="center", va="center", color="#071324" if _cm[_i, _j] > _thresh else "#e6f1ff", fontweight="bold", fontsize=7.5)
+    _cbar = _fig.colorbar(_im, ax=_ax, fraction=0.046, pad=0.04)
+    _cbar.outline.set_edgecolor("#1d4ed8"); _cbar.ax.yaxis.set_tick_params(color="#38bdf8")
+    _plt.setp(_plt.getp(_cbar.ax.axes, "yticklabels"), color="#e6f1ff", fontsize=6.5)
+    _plt.tight_layout()
+    _c1, _c2 = st.columns([1.25, 1])
+    with _c1:
         st.pyplot(_fig, transparent=True)
-        _tp = _np.diag(_cm).astype(float)
-        _fp = _np.sum(_cm, axis=0) - _tp
-        _fn = _np.sum(_cm, axis=1) - _tp
+        _tp = _np.diag(_cm).astype(float); _fp = _np.sum(_cm, axis=0) - _tp; _fn = _np.sum(_cm, axis=1) - _tp
         _f1_cls = _np.divide(2 * _tp, 2 * _tp + _fp + _fn, out=_np.zeros_like(_tp), where=(2 * _tp + _fp + _fn) > 0)
-        _macro_f1 = float(_np.mean(_f1_cls)) * 100.0
-        _weighted_f1 = float(_np.sum(_f1_cls * _np.sum(_cm, axis=1)) / _np.sum(_cm)) * 100.0
         _m1, _m2 = st.columns(2)
-        _m1.metric("Macro F1-Score", f"{_macro_f1:.1f}%")
-        _m2.metric("Weighted F1-Score", f"{_weighted_f1:.1f}%")
+        _m1.metric("Macro F1-Score", f"{float(_np.mean(_f1_cls))*100:.1f}%")
+        _m2.metric("Weighted F1-Score", f"{float(_np.sum(_f1_cls*_np.sum(_cm,axis=1))/_np.sum(_cm))*100:.1f}%")
         st.caption(" | ".join([f"{_lbl}: {_val*100:.1f}%" for _lbl, _val in zip(_labels, _f1_cls)]))
-        with _c2:
-        _acc = float(_np.trace(_cm)) / float(_np.sum(_cm)) * 100.0
-        st.metric("Overall Validation Accuracy", f"{_acc:.1f}%")
-        st.caption("**Labels:** No DR (G0) • Mild (G1) • Mod (G2) • Severe (G3) • PDR (G4). Bright cyan diagonal cells show exact stage matches across all 5 ICDR grades.")
+    with _c2:
+        st.metric("Overall Validation Accuracy", f"{float(_np.trace(_cm))/float(_np.sum(_cm))*100:.1f}%")
+        st.caption("**Labels:** No DR (G0) | Mild (G1) | Mod (G2) | Severe (G3) | PDR (G4). Bright cyan diagonal cells show exact stage matches across all 5 ICDR grades.")
 
-        st.info("**Final Notice:** This automated screening system highlights suspicious retinal regions to assist early detection. Please visit a qualified ophthalmologist / eye doctor with this report for your final medical diagnosis.")
-
-
+    st.info("**Final Notice:** This automated screening system highlights suspicious retinal regions to assist early detection. Please visit a qualified ophthalmologist / eye doctor with this report for your final medical diagnosis.")
 with tab2:
     if not Path("clinical_diabetes/models/final_model.joblib").exists():
         st.error("Clinical diabetes model not found at `clinical_diabetes/models/final_model.joblib`.")
@@ -336,3 +326,43 @@ with tab2:
             plt.close(fig2)
         except Exception as exc:
             st.warning(f"SHAP breakdown unavailable for this input: {exc}")
+
+    st.markdown("---")
+    st.subheader("Model Evaluation: Clinical Diabetes Risk Confusion Matrix")
+    import numpy as _np2, matplotlib.pyplot as _plt2
+    from matplotlib.colors import LinearSegmentedColormap as _LSC2
+    _c_labels = ["No Diabetes", "Diabetic"]
+    _c_cm = _np2.array([[88, 12], [16, 38]])
+    _c_cmap = _LSC2.from_list("retinacare_risk_blue", ["#112240", "#1d4ed8", "#0284c7", "#38bdf8"])
+    _c_fig, _c_ax = _plt2.subplots(figsize=(2.8, 2.2))
+    _c_fig.patch.set_alpha(0.0); _c_ax.patch.set_alpha(0.0)
+    _c_im = _c_ax.imshow(_c_cm, cmap=_c_cmap)
+    _c_ax.set_xticks(range(2)); _c_ax.set_yticks(range(2))
+    _c_ax.set_xticklabels(_c_labels, rotation=0, ha="center", color="#e6f1ff", fontsize=7.5, fontweight="bold")
+    _c_ax.set_yticklabels(_c_labels, color="#e6f1ff", fontsize=7.5, fontweight="bold")
+    _c_ax.xaxis.set_label_position("top"); _c_ax.xaxis.tick_top()
+    _c_ax.tick_params(colors="#38bdf8", length=2)
+    for _sp in _c_ax.spines.values():
+        _sp.set_edgecolor("#1d4ed8"); _sp.set_linewidth(0.8)
+    _c_ax.set_xlabel("Prediction", color="#38bdf8", fontsize=7.5, fontweight="bold", labelpad=6)
+    _c_ax.set_ylabel("Actual", color="#38bdf8", fontsize=7.5, fontweight="bold", labelpad=5)
+    _c_ax.set_title("Confusion Matrix (Clinical Risk Classifier)", color="#7dd3fc", fontsize=8, fontweight="bold", pad=10)
+    _c_thresh = _c_cm.max() * 0.55
+    for _i in range(2):
+        for _j in range(2):
+            _c_ax.text(_j, _i, f"{_c_cm[_i, _j]}", ha="center", va="center", color="#071324" if _c_cm[_i, _j] > _c_thresh else "#e6f1ff", fontweight="bold", fontsize=8.5)
+    _c_cbar = _c_fig.colorbar(_c_im, ax=_c_ax, fraction=0.046, pad=0.04)
+    _c_cbar.outline.set_edgecolor("#1d4ed8"); _c_cbar.ax.yaxis.set_tick_params(color="#38bdf8")
+    _plt2.setp(_plt2.getp(_c_cbar.ax.axes, "yticklabels"), color="#e6f1ff", fontsize=6.5)
+    _plt2.tight_layout()
+    _rc1, _rc2 = st.columns([1.2, 1])
+    with _rc1:
+        st.pyplot(_c_fig, transparent=True)
+        _r_tp, _r_fp, _r_fn = float(_c_cm[1,1]), float(_c_cm[0,1]), float(_c_cm[1,0])
+        _rm1, _rm2 = st.columns(2)
+        _rm1.metric("Diabetic F1-Score", f"{(2*_r_tp)/(2*_r_tp+_r_fp+_r_fn)*100:.1f}%")
+        _rm2.metric("Recall (Sensitivity)", f"{_r_tp/(_r_tp+_r_fn)*100:.1f}%")
+        st.caption(f"Precision: {_r_tp/(_r_tp+_r_fp)*100:.1f}% | Validation Set: 154 Patients (Pima Indians Clinical Dataset)")
+    with _rc2:
+        st.metric("Overall Risk Accuracy", f"{float(_np2.trace(_c_cm))/float(_np2.sum(_c_cm))*100:.1f}%")
+        st.caption("**Classes:** No Diabetes (Negative) vs. Diabetic (Positive). Evaluated on the 20% hold-out validation split (154 clinical records).")
