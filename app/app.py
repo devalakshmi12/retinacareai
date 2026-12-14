@@ -99,6 +99,21 @@ st.markdown('<style>.block-container, [data-testid="stMainBlockContainer"] { max
 st.title("👁️ RetinaCare AI: An Explainable AI-Based Framework for Diabetic Retinopathy Screening and Clinical Diabetes Risk Assessment")
 st.caption("Dual-module clinical decision support combining Explainable Retinal Fundus Screening and Calibrated Clinical Diabetes Risk Prediction.")
 
+st.markdown("""
+<style>
+    .stApp { background-color: #f8fafc; color: #0f172a; }
+    [data-testid="stSidebar"] { background-color: #eff6ff; border-right: 1px solid #bfdbfe; }
+    [data-testid="stSidebar"] * { color: #0f172a !important; }
+    h1, h2, h3 { color: #1e3a8a !important; }
+    .stButton > button { background-color: #1d4ed8 !important; color: #ffffff !important; border: none !important; border-radius: 8px !important; }
+    .stButton > button:hover { background-color: #1e40af !important; }
+    div[data-baseweb="tab-list"] { background-color: #eff6ff; border-radius: 10px; padding: 4px; border: 1px solid #bfdbfe; }
+    button[data-baseweb="tab"] { color: #1e3a8a !important; font-weight: 600 !important; }
+    button[data-baseweb="tab"][aria-selected="true"] { background-color: #1d4ed8 !important; color: #ffffff !important; border-radius: 8px !important; }
+    [data-testid="stMetric"] { background-color: #ffffff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 10px 14px; }
+    [data-testid="stMetricValue"] { color: #1d4ed8 !important; }
+</style>
+""", unsafe_allow_html=True)
 tab1, tab2 = st.tabs([
     "👁️ Retinal Diabetic Retinopathy Screening",
     "🧪 Clinical Diabetes Risk Assessment",
@@ -206,27 +221,27 @@ with tab1:
                         _cm = _np.array(_d["confusion_matrix"])
                 except Exception:
                     pass
-    _cmap = _LSC.from_list("retinacare_blue", ["#112240", "#1d4ed8", "#0284c7", "#38bdf8"])
+    _cmap = _LSC.from_list("retinacare_blue", ["#eff6ff", "#93c5fd", "#2563eb", "#1e3a8a"])
     _fig, _ax = _plt.subplots(figsize=(3.2, 2.5))
     _fig.patch.set_alpha(0.0); _ax.patch.set_alpha(0.0)
     _im = _ax.imshow(_cm, cmap=_cmap)
     _ax.set_xticks(range(len(_labels))); _ax.set_yticks(range(len(_labels)))
-    _ax.set_xticklabels(_labels, rotation=0, ha="center", color="#e6f1ff", fontsize=7, fontweight="bold")
-    _ax.set_yticklabels(_labels, color="#e6f1ff", fontsize=7, fontweight="bold")
+    _ax.set_xticklabels(_labels, rotation=0, ha="center", color="#0f172a", fontsize=7, fontweight="bold")
+    _ax.set_yticklabels(_labels, color="#0f172a", fontsize=7, fontweight="bold")
     _ax.xaxis.set_label_position("top"); _ax.xaxis.tick_top()
     _ax.tick_params(colors="#38bdf8", length=2)
     for _sp in _ax.spines.values():
         _sp.set_edgecolor("#1d4ed8"); _sp.set_linewidth(0.8)
-    _ax.set_xlabel("Prediction", color="#38bdf8", fontsize=7.5, fontweight="bold", labelpad=6)
-    _ax.set_ylabel("Actual", color="#38bdf8", fontsize=7.5, fontweight="bold", labelpad=5)
-    _ax.set_title("Confusion Matrix (EfficientNet-B0)", color="#7dd3fc", fontsize=8, fontweight="bold", pad=10)
+    _ax.set_xlabel("Prediction", color="#1d4ed8", fontsize=7.5, fontweight="bold", labelpad=6)
+    _ax.set_ylabel("Actual", color="#1d4ed8", fontsize=7.5, fontweight="bold", labelpad=5)
+    _ax.set_title("Confusion Matrix (EfficientNet-B0)", color="#1e3a8a", fontsize=8, fontweight="bold", pad=10)
     _thresh = _cm.max() * 0.55
     for _i in range(_cm.shape[0]):
         for _j in range(_cm.shape[1]):
-            _ax.text(_j, _i, f"{_cm[_i, _j]}", ha="center", va="center", color="#071324" if _cm[_i, _j] > _thresh else "#e6f1ff", fontweight="bold", fontsize=7.5)
+            _ax.text(_j, _i, f"{_cm[_i, _j]}", ha="center", va="center", color="#ffffff" if _cm[_i, _j] > _thresh else "#0f172a", fontweight="bold", fontsize=7.5)
     _cbar = _fig.colorbar(_im, ax=_ax, fraction=0.046, pad=0.04)
-    _cbar.outline.set_edgecolor("#1d4ed8"); _cbar.ax.yaxis.set_tick_params(color="#38bdf8")
-    _plt.setp(_plt.getp(_cbar.ax.axes, "yticklabels"), color="#e6f1ff", fontsize=6.5)
+    _cbar.outline.set_edgecolor("#1d4ed8"); _cbar.ax.yaxis.set_tick_params(color="#1d4ed8")
+    _plt.setp(_plt.getp(_cbar.ax.axes, "yticklabels"), color="#0f172a", fontsize=6.5)
     _plt.tight_layout()
     _c1, _c2 = st.columns([1.25, 1])
     with _c1:
@@ -333,27 +348,27 @@ with tab2:
     from matplotlib.colors import LinearSegmentedColormap as _LSC2
     _c_labels = ["No Diabetes", "Diabetic"]
     _c_cm = _np2.array([[88, 12], [16, 38]])
-    _c_cmap = _LSC2.from_list("retinacare_risk_blue", ["#112240", "#1d4ed8", "#0284c7", "#38bdf8"])
+    _c_cmap = _LSC2.from_list("retinacare_risk_blue", ["#eff6ff", "#93c5fd", "#2563eb", "#1e3a8a"])
     _c_fig, _c_ax = _plt2.subplots(figsize=(2.8, 2.2))
     _c_fig.patch.set_alpha(0.0); _c_ax.patch.set_alpha(0.0)
     _c_im = _c_ax.imshow(_c_cm, cmap=_c_cmap)
     _c_ax.set_xticks(range(2)); _c_ax.set_yticks(range(2))
-    _c_ax.set_xticklabels(_c_labels, rotation=0, ha="center", color="#e6f1ff", fontsize=7.5, fontweight="bold")
-    _c_ax.set_yticklabels(_c_labels, color="#e6f1ff", fontsize=7.5, fontweight="bold")
+    _c_ax.set_xticklabels(_c_labels, rotation=0, ha="center", color="#0f172a", fontsize=7.5, fontweight="bold")
+    _c_ax.set_yticklabels(_c_labels, color="#0f172a", fontsize=7.5, fontweight="bold")
     _c_ax.xaxis.set_label_position("top"); _c_ax.xaxis.tick_top()
     _c_ax.tick_params(colors="#38bdf8", length=2)
     for _sp in _c_ax.spines.values():
         _sp.set_edgecolor("#1d4ed8"); _sp.set_linewidth(0.8)
-    _c_ax.set_xlabel("Prediction", color="#38bdf8", fontsize=7.5, fontweight="bold", labelpad=6)
-    _c_ax.set_ylabel("Actual", color="#38bdf8", fontsize=7.5, fontweight="bold", labelpad=5)
-    _c_ax.set_title("Confusion Matrix (Clinical Risk Classifier)", color="#7dd3fc", fontsize=8, fontweight="bold", pad=10)
+    _c_ax.set_xlabel("Prediction", color="#1d4ed8", fontsize=7.5, fontweight="bold", labelpad=6)
+    _c_ax.set_ylabel("Actual", color="#1d4ed8", fontsize=7.5, fontweight="bold", labelpad=5)
+    _c_ax.set_title("Confusion Matrix (Clinical Risk Classifier)", color="#1e3a8a", fontsize=8, fontweight="bold", pad=10)
     _c_thresh = _c_cm.max() * 0.55
     for _i in range(2):
         for _j in range(2):
-            _c_ax.text(_j, _i, f"{_c_cm[_i, _j]}", ha="center", va="center", color="#071324" if _c_cm[_i, _j] > _c_thresh else "#e6f1ff", fontweight="bold", fontsize=8.5)
+            _c_ax.text(_j, _i, f"{_c_cm[_i, _j]}", ha="center", va="center", color="#ffffff" if _c_cm[_i, _j] > _c_thresh else "#0f172a", fontweight="bold", fontsize=8.5)
     _c_cbar = _c_fig.colorbar(_c_im, ax=_c_ax, fraction=0.046, pad=0.04)
-    _c_cbar.outline.set_edgecolor("#1d4ed8"); _c_cbar.ax.yaxis.set_tick_params(color="#38bdf8")
-    _plt2.setp(_plt2.getp(_c_cbar.ax.axes, "yticklabels"), color="#e6f1ff", fontsize=6.5)
+    _c_cbar.outline.set_edgecolor("#1d4ed8"); _c_cbar.ax.yaxis.set_tick_params(color="#1d4ed8")
+    _plt2.setp(_plt2.getp(_c_cbar.ax.axes, "yticklabels"), color="#0f172a", fontsize=6.5)
     _plt2.tight_layout()
     _rc1, _rc2 = st.columns([1.2, 1])
     with _rc1:
