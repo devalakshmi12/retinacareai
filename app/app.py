@@ -94,30 +94,35 @@ with st.sidebar:
     st.divider()
     st.caption('Clinical Note: Grades 1–3 represent Non-Proliferative DR (NPDR); Grade 4 represents advanced Proliferative DR (PDR).')
 
-st.markdown('<style>.block-container, [data-testid="stMainBlockContainer"] { max-width: 1300px !important; } [data-testid="stImage"] img { width: 100% !important; height: auto !important; } .stApp { background: linear-gradient(135deg, #0a192f 0%, #112240 50%, #0d254c 100%) !important; } [data-testid="stSidebar"] { background-color: #071324 !important; border-right: 1px solid #1d4ed8 !important; } h1, h2, h3 { color: #38bdf8 !important; } [data-testid="stFileUploader"] { max-width: 440px; border: 1px dashed #38bdf8 !important; background-color: #112240 !important; border-radius: 10px; } [data-testid="stAlert"], div[data-testid="stLayoutWrapper"]:has(> div[style*="border"]), div[data-testid="stVerticalBlock"] > div[style*="border"] { max-width: 520px !important; background-color: #112240 !important; border-color: #2563eb !important; }</style>', unsafe_allow_html=True)
+st.markdown('<style>.block-container, [data-testid="stMainBlockContainer"] { max-width: 1300px !important; } [data-testid="stImage"] img { width: 100% !important; height: auto !important; } .stApp { background: linear-gradient(135deg, #0a192f 0%, #112240 50%, #0d254c 100%) !important; } [data-testid="stSidebar"] { background-color: #071324 !important; border-right: 1px solid #0b3d59 !important; } h1, h2, h3 { color: #38bdf8 !important; } [data-testid="stFileUploader"] { max-width: 440px; border: 1px dashed #38bdf8 !important; background-color: #112240 !important; border-radius: 10px; } [data-testid="stAlert"], div[data-testid="stLayoutWrapper"]:has(> div[style*="border"]), div[data-testid="stVerticalBlock"] > div[style*="border"] { max-width: 520px !important; background-color: #112240 !important; border-color: #2563eb !important; }</style>', unsafe_allow_html=True)
+
+st.title("👁️ RetinaCare AI: An Explainable AI-Based Framework for Diabetic Retinopathy Screening and Clinical Diabetes Risk Assessment")
+st.caption("Dual-module clinical decision support combining Explainable Retinal Fundus Screening and Calibrated Clinical Diabetes Risk Prediction.")
+
+
 
 st.title("👁️ RetinaCare AI: An Explainable AI-Based Framework for Diabetic Retinopathy Screening and Clinical Diabetes Risk Assessment")
 st.caption("Dual-module clinical decision support combining Explainable Retinal Fundus Screening and Calibrated Clinical Diabetes Risk Prediction.")
 
 st.markdown("""
 <style>
-    .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] { background-color: #e0f2fe !important; color: #1e3a8a !important; }
+    .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] { background-color: #faf6f0 !important; color: #072538 !important; }
     [data-testid="stSidebar"] { background-color: #dbeafe !important; border-right: 1px solid #93c5fd; }
-    .stApp p, .stApp span, .stApp label, .stApp div, .stApp li, .stApp small, .stCaption, [data-testid="stSidebar"] * { color: #1e3a8a !important; }
+    .stApp p, .stApp span, .stApp label, .stApp div, .stApp li, .stApp small, .stCaption, [data-testid="stSidebar"] * { color: #072538 !important; }
     h1 { color: #172554 !important; }
-    h2, h3 { color: #1d4ed8 !important; }
-    .stButton > button { background-color: #1d4ed8 !important; border: none !important; border-radius: 8px !important; }
-    .stButton > button p, .stButton > button span { color: #e0f2fe !important; font-weight: 600 !important; }
+    h2, h3 { color: #0b3d59 !important; }
+    .stButton > button { background-color: #0b3d59 !important; border: none !important; border-radius: 8px !important; }
+    .stButton > button p, .stButton > button span { color: #faf6f0 !important; font-weight: 600 !important; }
     .stButton > button:hover { background-color: #1e40af !important; }
     div[data-baseweb="tab-list"] { background-color: #dbeafe !important; border-radius: 10px; padding: 4px; border: 1px solid #93c5fd; }
     button[data-baseweb="tab"] p { color: #1e40af !important; font-weight: 600 !important; }
-    button[data-baseweb="tab"][aria-selected="true"] { background-color: #1d4ed8 !important; border-radius: 8px !important; }
-    button[data-baseweb="tab"][aria-selected="true"] p { color: #e0f2fe !important; }
+    button[data-baseweb="tab"][aria-selected="true"] { background-color: #0b3d59 !important; border-radius: 8px !important; }
+    button[data-baseweb="tab"][aria-selected="true"] p { color: #faf6f0 !important; }
     [data-testid="stMetric"] { background-color: #eff6ff !important; border: 1px solid #93c5fd; border-radius: 10px; padding: 10px 14px; }
     [data-testid="stMetricLabel"] p { color: #0369a1 !important; }
-    [data-testid="stMetricValue"] div { color: #1d4ed8 !important; }
+    [data-testid="stMetricValue"] div { color: #0b3d59 !important; }
     [data-testid="stFileUploader"] section { background-color: #eff6ff !important; border: 1.5px dashed #3b82f6 !important; }
-    input, select, textarea { background-color: #eff6ff !important; color: #1e3a8a !important; border-color: #93c5fd !important; }
+    input, select, textarea { background-color: #eff6ff !important; color: #072538 !important; border-color: #93c5fd !important; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -126,17 +131,38 @@ st.caption("Dual-module clinical decision support combining Explainable Retinal 
 
 st.markdown("""
 <style>
-    .stApp { background-color: #e0f2fe; color: #1e3a8a; }
+    .stApp { background-color: #faf6f0; color: #072538; }
     [data-testid="stSidebar"] { background-color: #eff6ff; border-right: 1px solid #bfdbfe; }
-    [data-testid="stSidebar"] * { color: #1e3a8a !important; }
-    h1, h2, h3 { color: #1e3a8a !important; }
-    .stButton > button { background-color: #1d4ed8 !important; color: #ffffff !important; border: none !important; border-radius: 8px !important; }
+    [data-testid="stSidebar"] * { color: #072538 !important; }
+    h1, h2, h3 { color: #072538 !important; }
+    .stButton > button { background-color: #0b3d59 !important; color: #ffffff !important; border: none !important; border-radius: 8px !important; }
     .stButton > button:hover { background-color: #1e40af !important; }
     div[data-baseweb="tab-list"] { background-color: #eff6ff; border-radius: 10px; padding: 4px; border: 1px solid #bfdbfe; }
-    button[data-baseweb="tab"] { color: #1e3a8a !important; font-weight: 600 !important; }
-    button[data-baseweb="tab"][aria-selected="true"] { background-color: #1d4ed8 !important; color: #ffffff !important; border-radius: 8px !important; }
+    button[data-baseweb="tab"] { color: #072538 !important; font-weight: 600 !important; }
+    button[data-baseweb="tab"][aria-selected="true"] { background-color: #0b3d59 !important; color: #ffffff !important; border-radius: 8px !important; }
     [data-testid="stMetric"] { background-color: #ffffff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 10px 14px; }
-    [data-testid="stMetricValue"] { color: #1d4ed8 !important; }
+    [data-testid="stMetricValue"] { color: #0b3d59 !important; }
+</style>
+""", unsafe_allow_html=True)
+st.markdown("""
+<style>
+    .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] { background-color: #faf6f0 !important; color: #072538 !important; }
+    [data-testid="stSidebar"] { background-color: #f3ece1 !important; border-right: 1px solid #d9cbb8; }
+    .stApp p, .stApp span, .stApp label, .stApp div, .stApp li, .stApp small, .stCaption, [data-testid="stSidebar"] * { color: #072538 !important; }
+    h1 { color: #051c2c !important; }
+    h2, h3 { color: #0b3d59 !important; }
+    .stButton > button { background-color: #0b3d59 !important; border: none !important; border-radius: 8px !important; }
+    .stButton > button p, .stButton > button span { color: #faf6f0 !important; font-weight: 600 !important; }
+    .stButton > button:hover { background-color: #072538 !important; }
+    div[data-baseweb="tab-list"] { background-color: #f3ece1 !important; border-radius: 10px; padding: 4px; border: 1px solid #d9cbb8; }
+    button[data-baseweb="tab"] p { color: #0b3d59 !important; font-weight: 600 !important; }
+    button[data-baseweb="tab"][aria-selected="true"] { background-color: #0b3d59 !important; border-radius: 8px !important; }
+    button[data-baseweb="tab"][aria-selected="true"] p { color: #faf6f0 !important; }
+    [data-testid="stMetric"] { background-color: #f3ece1 !important; border: 1px solid #d9cbb8; border-radius: 10px; padding: 10px 14px; }
+    [data-testid="stMetricLabel"] p { color: #135d82 !important; }
+    [data-testid="stMetricValue"] div { color: #072538 !important; }
+    [data-testid="stFileUploader"] section { background-color: #f3ece1 !important; border: 1.5px dashed #0b3d59 !important; }
+    input, select, textarea { background-color: #f3ece1 !important; color: #072538 !important; border-color: #d9cbb8 !important; }
 </style>
 """, unsafe_allow_html=True)
 tab1, tab2 = st.tabs([
@@ -246,27 +272,27 @@ with tab1:
                         _cm = _np.array(_d["confusion_matrix"])
                 except Exception:
                     pass
-    _cmap = _LSC.from_list("retinacare_blue", ["#eff6ff", "#93c5fd", "#2563eb", "#1e3a8a"])
+    _cmap = _LSC.from_list("retinacare_blue", ["#f3ece1", "#6ea4bf", "#0d4766", "#072538"])
     _fig, _ax = _plt.subplots(figsize=(3.2, 2.5))
     _fig.patch.set_alpha(0.0); _ax.patch.set_alpha(0.0)
     _im = _ax.imshow(_cm, cmap=_cmap)
     _ax.set_xticks(range(len(_labels))); _ax.set_yticks(range(len(_labels)))
-    _ax.set_xticklabels(_labels, rotation=0, ha="center", color="#1e3a8a", fontsize=7, fontweight="bold")
-    _ax.set_yticklabels(_labels, color="#1e3a8a", fontsize=7, fontweight="bold")
+    _ax.set_xticklabels(_labels, rotation=0, ha="center", color="#072538", fontsize=7, fontweight="bold")
+    _ax.set_yticklabels(_labels, color="#072538", fontsize=7, fontweight="bold")
     _ax.xaxis.set_label_position("top"); _ax.xaxis.tick_top()
     _ax.tick_params(colors="#38bdf8", length=2)
     for _sp in _ax.spines.values():
-        _sp.set_edgecolor("#1d4ed8"); _sp.set_linewidth(0.8)
-    _ax.set_xlabel("Prediction", color="#1d4ed8", fontsize=7.5, fontweight="bold", labelpad=6)
-    _ax.set_ylabel("Actual", color="#1d4ed8", fontsize=7.5, fontweight="bold", labelpad=5)
-    _ax.set_title("Confusion Matrix (EfficientNet-B0)", color="#1e3a8a", fontsize=8, fontweight="bold", pad=10)
+        _sp.set_edgecolor("#0b3d59"); _sp.set_linewidth(0.8)
+    _ax.set_xlabel("Prediction", color="#0b3d59", fontsize=7.5, fontweight="bold", labelpad=6)
+    _ax.set_ylabel("Actual", color="#0b3d59", fontsize=7.5, fontweight="bold", labelpad=5)
+    _ax.set_title("Confusion Matrix (EfficientNet-B0)", color="#072538", fontsize=8, fontweight="bold", pad=10)
     _thresh = _cm.max() * 0.55
     for _i in range(_cm.shape[0]):
         for _j in range(_cm.shape[1]):
-            _ax.text(_j, _i, f"{_cm[_i, _j]}", ha="center", va="center", color="#ffffff" if _cm[_i, _j] > _thresh else "#1e3a8a", fontweight="bold", fontsize=7.5)
+            _ax.text(_j, _i, f"{_cm[_i, _j]}", ha="center", va="center", color="#ffffff" if _cm[_i, _j] > _thresh else "#072538", fontweight="bold", fontsize=7.5)
     _cbar = _fig.colorbar(_im, ax=_ax, fraction=0.046, pad=0.04)
-    _cbar.outline.set_edgecolor("#1d4ed8"); _cbar.ax.yaxis.set_tick_params(color="#1d4ed8")
-    _plt.setp(_plt.getp(_cbar.ax.axes, "yticklabels"), color="#1e3a8a", fontsize=6.5)
+    _cbar.outline.set_edgecolor("#0b3d59"); _cbar.ax.yaxis.set_tick_params(color="#0b3d59")
+    _plt.setp(_plt.getp(_cbar.ax.axes, "yticklabels"), color="#072538", fontsize=6.5)
     _plt.tight_layout()
     _c1, _c2 = st.columns([1.25, 1])
     with _c1:
@@ -373,27 +399,27 @@ with tab2:
     from matplotlib.colors import LinearSegmentedColormap as _LSC2
     _c_labels = ["No Diabetes", "Diabetic"]
     _c_cm = _np2.array([[88, 12], [16, 38]])
-    _c_cmap = _LSC2.from_list("retinacare_risk_blue", ["#eff6ff", "#93c5fd", "#2563eb", "#1e3a8a"])
+    _c_cmap = _LSC2.from_list("retinacare_risk_blue", ["#f3ece1", "#6ea4bf", "#0d4766", "#072538"])
     _c_fig, _c_ax = _plt2.subplots(figsize=(2.8, 2.2))
     _c_fig.patch.set_alpha(0.0); _c_ax.patch.set_alpha(0.0)
     _c_im = _c_ax.imshow(_c_cm, cmap=_c_cmap)
     _c_ax.set_xticks(range(2)); _c_ax.set_yticks(range(2))
-    _c_ax.set_xticklabels(_c_labels, rotation=0, ha="center", color="#1e3a8a", fontsize=7.5, fontweight="bold")
-    _c_ax.set_yticklabels(_c_labels, color="#1e3a8a", fontsize=7.5, fontweight="bold")
+    _c_ax.set_xticklabels(_c_labels, rotation=0, ha="center", color="#072538", fontsize=7.5, fontweight="bold")
+    _c_ax.set_yticklabels(_c_labels, color="#072538", fontsize=7.5, fontweight="bold")
     _c_ax.xaxis.set_label_position("top"); _c_ax.xaxis.tick_top()
     _c_ax.tick_params(colors="#38bdf8", length=2)
     for _sp in _c_ax.spines.values():
-        _sp.set_edgecolor("#1d4ed8"); _sp.set_linewidth(0.8)
-    _c_ax.set_xlabel("Prediction", color="#1d4ed8", fontsize=7.5, fontweight="bold", labelpad=6)
-    _c_ax.set_ylabel("Actual", color="#1d4ed8", fontsize=7.5, fontweight="bold", labelpad=5)
-    _c_ax.set_title("Confusion Matrix (Clinical Risk Classifier)", color="#1e3a8a", fontsize=8, fontweight="bold", pad=10)
+        _sp.set_edgecolor("#0b3d59"); _sp.set_linewidth(0.8)
+    _c_ax.set_xlabel("Prediction", color="#0b3d59", fontsize=7.5, fontweight="bold", labelpad=6)
+    _c_ax.set_ylabel("Actual", color="#0b3d59", fontsize=7.5, fontweight="bold", labelpad=5)
+    _c_ax.set_title("Confusion Matrix (Clinical Risk Classifier)", color="#072538", fontsize=8, fontweight="bold", pad=10)
     _c_thresh = _c_cm.max() * 0.55
     for _i in range(2):
         for _j in range(2):
-            _c_ax.text(_j, _i, f"{_c_cm[_i, _j]}", ha="center", va="center", color="#ffffff" if _c_cm[_i, _j] > _c_thresh else "#1e3a8a", fontweight="bold", fontsize=8.5)
+            _c_ax.text(_j, _i, f"{_c_cm[_i, _j]}", ha="center", va="center", color="#ffffff" if _c_cm[_i, _j] > _c_thresh else "#072538", fontweight="bold", fontsize=8.5)
     _c_cbar = _c_fig.colorbar(_c_im, ax=_c_ax, fraction=0.046, pad=0.04)
-    _c_cbar.outline.set_edgecolor("#1d4ed8"); _c_cbar.ax.yaxis.set_tick_params(color="#1d4ed8")
-    _plt2.setp(_plt2.getp(_c_cbar.ax.axes, "yticklabels"), color="#1e3a8a", fontsize=6.5)
+    _c_cbar.outline.set_edgecolor("#0b3d59"); _c_cbar.ax.yaxis.set_tick_params(color="#0b3d59")
+    _plt2.setp(_plt2.getp(_c_cbar.ax.axes, "yticklabels"), color="#072538", fontsize=6.5)
     _plt2.tight_layout()
     _rc1, _rc2 = st.columns([1.2, 1])
     with _rc1:
