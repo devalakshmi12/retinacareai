@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 
 import json
@@ -19,7 +19,7 @@ from dr_detection.infer import predict_image
 st.set_page_config(page_title="Unified Diabetes & DR Screening System", page_icon="??", layout="wide")
 
 GUIDANCE = {
-    0: ("success", "No Diabetic Retinopathy Detected", "No abnormal retinal lesions were detected in this scan.", "No lesions found â€” you do not need to worry. You can still visit an eye doctor for routine checkups and final confirmation."),
+    0: ("success", "No Diabetic Retinopathy Detected", "No abnormal retinal lesions were detected in this scan.", "No lesions found — you do not need to worry. You can still visit an eye doctor for routine checkups and final confirmation."),
     1: ("warning", "Mild Diabetic Retinopathy (Grade 1)", "Early micro-lesions detected in the circled retinal regions.", "Early signs of Mild DR were flagged. Please consult an ophthalmologist / eye doctor with this scan for final medical confirmation."),
     2: ("warning", "Moderate Diabetic Retinopathy (Grade 2)", "Moderate retinal lesions detected in the circled regions.", "Moderate DR signs were flagged. Please consult an eye doctor promptly for a detailed examination and final confirmation."),
     3: ("error", "Severe Diabetic Retinopathy (Grade 3)", "Extensive retinal vascular lesions detected in the circled regions.", "Severe DR signs were flagged. Please consult a retina specialist / eye doctor urgently for final diagnosis."),
@@ -32,7 +32,7 @@ CLINICAL_FEATURES = [
     ("BloodPressure", "Diastolic Blood Pressure (mm Hg)", 24.0, 122.0, 72.0, 1.0, "%.0f"),
     ("SkinThickness", "Triceps Skin Fold Thickness (mm)", 7.0, 99.0, 29.0, 1.0, "%.0f"),
     ("Insulin", "2-Hour Serum Insulin (mu U/ml)", 14.0, 846.0, 125.0, 1.0, "%.0f"),
-    ("BMI", "Body Mass Index (kg/mÂ²)", 18.2, 67.1, 32.3, 0.1, "%.1f"),
+    ("BMI", "Body Mass Index (kg/m²)", 18.2, 67.1, 32.3, 0.1, "%.1f"),
     ("DiabetesPedigreeFunction", "Diabetes Pedigree Function", 0.078, 2.42, 0.3725, 0.01, "%.3f"),
     ("Age", "Age (years)", 21.0, 81.0, 29.0, 1.0, "%.0f"),
 ]
@@ -84,15 +84,15 @@ def compute_shap_contributions(uncal_pipe, explainer, X_row: pd.DataFrame) -> np
 
 
 with st.sidebar:
-    st.header('ðŸ©º DR Classification Guide')
+    st.header('🩺 DR Classification Guide')
     st.caption('International Clinical Diabetic Retinopathy (ICDR) 5-Stage Scale:')
-    st.markdown('- **Grade 0 â€” No DR:** Healthy retina with no visible diabetic lesions.')
-    st.markdown('- **Grade 1 â€” Mild NPDR:** Microaneurysms only (tiny early capillary bulges).')
-    st.markdown('- **Grade 2 â€” Moderate NPDR:** More than microaneurysms, including dot/blot hemorrhages and hard exudates.')
-    st.markdown('- **Grade 3 â€” Severe NPDR:** Extensive intraretinal hemorrhages, venous beading, or IRMA (high progression risk).')
-    st.markdown('- **Grade 4 â€” Proliferative DR (PDR):** Neovascularization (abnormal fragile new blood vessels) or vitreous/preretinal hemorrhage.')
+    st.markdown('- **Grade 0 — No DR:** Healthy retina with no visible diabetic lesions.')
+    st.markdown('- **Grade 1 — Mild NPDR:** Microaneurysms only (tiny early capillary bulges).')
+    st.markdown('- **Grade 2 — Moderate NPDR:** More than microaneurysms, including dot/blot hemorrhages and hard exudates.')
+    st.markdown('- **Grade 3 — Severe NPDR:** Extensive intraretinal hemorrhages, venous beading, or IRMA (high progression risk).')
+    st.markdown('- **Grade 4 — Proliferative DR (PDR):** Neovascularization (abnormal fragile new blood vessels) or vitreous/preretinal hemorrhage.')
     st.divider()
-    st.caption('Clinical Note: Grades 1â€“3 represent Non-Proliferative DR (NPDR); Grade 4 represents advanced Proliferative DR (PDR).')
+    st.caption('Clinical Note: Grades 1–3 represent Non-Proliferative DR (NPDR); Grade 4 represents advanced Proliferative DR (PDR).')
 
 
 st.markdown("""
@@ -196,7 +196,7 @@ if not st.session_state.started:
             </div>""",
             unsafe_allow_html=True,
         )
-        if st.button("Start Screening  â†’", use_container_width=False):
+        if st.button("Start Screening  →", use_container_width=False):
             st.session_state.started = True
             st.rerun()
     with right_col:
@@ -235,7 +235,7 @@ st.markdown("""
 
 top_title_col, top_btn_col = st.columns([5.5, 1.1], vertical_alignment="center")
 with top_title_col:
-    st.title("ðŸ‘ï¸ RetinaCare AI: Diabetic Retinopathy Screening & Clinical Risk Assessment")
+    st.title("👁️ RetinaCare AI: Diabetic Retinopathy Screening & Clinical Risk Assessment")
     st.caption("Dual-module clinical decision support combining Explainable Retinal Fundus Screening and Calibrated Clinical Diabetes Risk Prediction.")
 def _go_home():
     st.session_state.started = False
@@ -243,8 +243,8 @@ def _go_home():
 with top_btn_col:
     st.button("Home", key="back_to_home_btn", use_container_width=True, on_click=_go_home)
 tab1, tab2 = st.tabs([
-    "ðŸ‘ï¸ Retinal Diabetic Retinopathy Screening",
-    "ðŸ§ª Clinical Diabetes Risk Assessment",
+    "👁️ Retinal Diabetic Retinopathy Screening",
+    "🧪 Clinical Diabetes Risk Assessment",
 ])
 
 # ==============================================================================
@@ -290,7 +290,7 @@ with tab1:
             st.subheader("2. Screening Verdict & Next Steps")
             lesion_text = "No Lesions Found" if cid == 0 else f"Grade {cid} Lesions Flagged"
             verdict_items = [
-                ("Detected Stage", f"Grade {cid} â€” {cname}"),
+                ("Detected Stage", f"Grade {cid} — {cname}"),
                 ("Lesion Status", lesion_text),
                 ("System Confidence", f"{conf:.1f}%"),
             ]
@@ -299,14 +299,14 @@ with tab1:
                     st.markdown(f"**{label}:** {value}")
 
             if cid == 0:
-                st.markdown(f'<div style="background-color:#dcfce7;border:1.5px solid #16a34a;border-radius:10px;padding:16px 18px;max-width:540px;margin:8px 0 14px 0;"><div style="color:#14532d;font-weight:700;font-size:1.05rem;margin-bottom:8px;">âœ… {title}</div><div style="color:#14532d;margin-bottom:10px;">{lesion_msg}</div><div style="color:#14532d;"><strong>Screening Recommendation:</strong> {rec_msg}</div></div>', unsafe_allow_html=True)
+                st.markdown(f'<div style="background-color:#dcfce7;border:1.5px solid #16a34a;border-radius:10px;padding:16px 18px;max-width:540px;margin:8px 0 14px 0;"><div style="color:#14532d;font-weight:700;font-size:1.05rem;margin-bottom:8px;">✅ {title}</div><div style="color:#14532d;margin-bottom:10px;">{lesion_msg}</div><div style="color:#14532d;"><strong>Screening Recommendation:</strong> {rec_msg}</div></div>', unsafe_allow_html=True)
             else:
-                st.markdown(f'<div style="background-color:#fee2e2;border:1.5px solid #dc2626;border-radius:10px;padding:16px 18px;max-width:540px;margin:8px 0 14px 0;"><div style="color:#7f1d1d;font-weight:700;font-size:1.05rem;margin-bottom:8px;">âš ï¸ {title}</div><div style="color:#7f1d1d;margin-bottom:10px;">{lesion_msg}</div><div style="color:#7f1d1d;"><strong>Screening Recommendation:</strong> {rec_msg}</div></div>', unsafe_allow_html=True)
+                st.markdown(f'<div style="background-color:#fee2e2;border:1.5px solid #dc2626;border-radius:10px;padding:16px 18px;max-width:540px;margin:8px 0 14px 0;"><div style="color:#7f1d1d;font-weight:700;font-size:1.05rem;margin-bottom:8px;">⚠️ {title}</div><div style="color:#7f1d1d;margin-bottom:10px;">{lesion_msg}</div><div style="color:#7f1d1d;"><strong>Screening Recommendation:</strong> {rec_msg}</div></div>', unsafe_allow_html=True)
 
             make_gradcam(config_path, checkpoint_path, str(img_path), str(cam_path), cid)
             region_count = circle_suspicious_regions(img_path, cam_path, circled_path)
 
-            st.subheader("3. Explainable AI â€” Highlighted & Circled Decision Regions")
+            st.subheader("3. Explainable AI — Highlighted & Circled Decision Regions")
             if cid == 0:
                 st.write("No abnormal lesion clusters were circled because the retina appears healthy (`No DR`).")
             else:
@@ -512,4 +512,3 @@ with tab2:
     with _rc2:
         st.metric("Overall Risk Accuracy", f"{float(_np2.trace(_c_cm))/float(_np2.sum(_c_cm))*100:.1f}%")
         st.caption("**Classes:** No Diabetes (Negative) vs. Diabetic (Positive). Evaluated on the 20% hold-out validation split (154 clinical records).")
-
