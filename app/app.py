@@ -98,7 +98,7 @@ st.markdown('<style>.block-container, [data-testid="stMainBlockContainer"] { max
 
 st.markdown("""
 <style>
-    .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] { background-color: #faf6f0 !important; color: #072538 !important; }
+    .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] { background-color: #faf6f0 !important; color: #072538 !important; } .block-container, [data-testid="stMainBlockContainer"] { padding-top: 1.2rem !important; padding-bottom: 1.5rem !important; } h1 { margin-top: 0 !important; padding-top: 0 !important; font-size: 1.85rem !important; }
     [data-testid="stSidebar"] { background-color: #f3ece1 !important; border-right: 1px solid #d9cbb8; }
     .stApp p, .stApp span, .stApp label, .stApp li, .stApp small, .stCaption, [data-testid="stSidebar"] * { color: #072538 !important; }
     h1 { color: #051c2c !important; }
@@ -126,7 +126,7 @@ st.markdown("""
 
 st.markdown("""
 <style>
-    .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] { background-color: #faf6f0 !important; color: #072538 !important; }
+    .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] { background-color: #faf6f0 !important; color: #072538 !important; } .block-container, [data-testid="stMainBlockContainer"] { padding-top: 1.2rem !important; padding-bottom: 1.5rem !important; } h1 { margin-top: 0 !important; padding-top: 0 !important; font-size: 1.85rem !important; }
     [data-testid="stSidebar"] { background-color: #f3ece1 !important; border-right: 1px solid #d9cbb8; }
     .stApp p, .stApp span, .stApp label, .stApp li, .stApp small, .stCaption, [data-testid="stSidebar"] * { color: #072538 !important; }
     h1 { color: #051c2c !important; }
@@ -153,7 +153,7 @@ st.markdown("""
 
 st.markdown("""
 <style>
-    .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] { background-color: #faf6f0 !important; color: #072538 !important; }
+    .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] { background-color: #faf6f0 !important; color: #072538 !important; } .block-container, [data-testid="stMainBlockContainer"] { padding-top: 1.2rem !important; padding-bottom: 1.5rem !important; } h1 { margin-top: 0 !important; padding-top: 0 !important; font-size: 1.85rem !important; }
     [data-testid="stSidebar"] { background-color: #f3ece1 !important; border-right: 1px solid #d9cbb8; }
     .stApp p, .stApp span, .stApp label, .stApp div, .stApp li, .stApp small, .stCaption, [data-testid="stSidebar"] * { color: #072538 !important; }
     h1 { color: #051c2c !important; }
