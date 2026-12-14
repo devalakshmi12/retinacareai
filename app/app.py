@@ -101,9 +101,34 @@ st.caption("Dual-module clinical decision support combining Explainable Retinal 
 
 st.markdown("""
 <style>
-    .stApp { background-color: #f8fafc; color: #0f172a; }
+    .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] { background-color: #e0f2fe !important; color: #1e3a8a !important; }
+    [data-testid="stSidebar"] { background-color: #dbeafe !important; border-right: 1px solid #93c5fd; }
+    .stApp p, .stApp span, .stApp label, .stApp div, .stApp li, .stApp small, .stCaption, [data-testid="stSidebar"] * { color: #1e3a8a !important; }
+    h1 { color: #172554 !important; }
+    h2, h3 { color: #1d4ed8 !important; }
+    .stButton > button { background-color: #1d4ed8 !important; border: none !important; border-radius: 8px !important; }
+    .stButton > button p, .stButton > button span { color: #e0f2fe !important; font-weight: 600 !important; }
+    .stButton > button:hover { background-color: #1e40af !important; }
+    div[data-baseweb="tab-list"] { background-color: #dbeafe !important; border-radius: 10px; padding: 4px; border: 1px solid #93c5fd; }
+    button[data-baseweb="tab"] p { color: #1e40af !important; font-weight: 600 !important; }
+    button[data-baseweb="tab"][aria-selected="true"] { background-color: #1d4ed8 !important; border-radius: 8px !important; }
+    button[data-baseweb="tab"][aria-selected="true"] p { color: #e0f2fe !important; }
+    [data-testid="stMetric"] { background-color: #eff6ff !important; border: 1px solid #93c5fd; border-radius: 10px; padding: 10px 14px; }
+    [data-testid="stMetricLabel"] p { color: #0369a1 !important; }
+    [data-testid="stMetricValue"] div { color: #1d4ed8 !important; }
+    [data-testid="stFileUploader"] section { background-color: #eff6ff !important; border: 1.5px dashed #3b82f6 !important; }
+    input, select, textarea { background-color: #eff6ff !important; color: #1e3a8a !important; border-color: #93c5fd !important; }
+</style>
+""", unsafe_allow_html=True)
+
+st.title("👁️ RetinaCare AI: An Explainable AI-Based Framework for Diabetic Retinopathy Screening and Clinical Diabetes Risk Assessment")
+st.caption("Dual-module clinical decision support combining Explainable Retinal Fundus Screening and Calibrated Clinical Diabetes Risk Prediction.")
+
+st.markdown("""
+<style>
+    .stApp { background-color: #e0f2fe; color: #1e3a8a; }
     [data-testid="stSidebar"] { background-color: #eff6ff; border-right: 1px solid #bfdbfe; }
-    [data-testid="stSidebar"] * { color: #0f172a !important; }
+    [data-testid="stSidebar"] * { color: #1e3a8a !important; }
     h1, h2, h3 { color: #1e3a8a !important; }
     .stButton > button { background-color: #1d4ed8 !important; color: #ffffff !important; border: none !important; border-radius: 8px !important; }
     .stButton > button:hover { background-color: #1e40af !important; }
@@ -226,8 +251,8 @@ with tab1:
     _fig.patch.set_alpha(0.0); _ax.patch.set_alpha(0.0)
     _im = _ax.imshow(_cm, cmap=_cmap)
     _ax.set_xticks(range(len(_labels))); _ax.set_yticks(range(len(_labels)))
-    _ax.set_xticklabels(_labels, rotation=0, ha="center", color="#0f172a", fontsize=7, fontweight="bold")
-    _ax.set_yticklabels(_labels, color="#0f172a", fontsize=7, fontweight="bold")
+    _ax.set_xticklabels(_labels, rotation=0, ha="center", color="#1e3a8a", fontsize=7, fontweight="bold")
+    _ax.set_yticklabels(_labels, color="#1e3a8a", fontsize=7, fontweight="bold")
     _ax.xaxis.set_label_position("top"); _ax.xaxis.tick_top()
     _ax.tick_params(colors="#38bdf8", length=2)
     for _sp in _ax.spines.values():
@@ -238,10 +263,10 @@ with tab1:
     _thresh = _cm.max() * 0.55
     for _i in range(_cm.shape[0]):
         for _j in range(_cm.shape[1]):
-            _ax.text(_j, _i, f"{_cm[_i, _j]}", ha="center", va="center", color="#ffffff" if _cm[_i, _j] > _thresh else "#0f172a", fontweight="bold", fontsize=7.5)
+            _ax.text(_j, _i, f"{_cm[_i, _j]}", ha="center", va="center", color="#ffffff" if _cm[_i, _j] > _thresh else "#1e3a8a", fontweight="bold", fontsize=7.5)
     _cbar = _fig.colorbar(_im, ax=_ax, fraction=0.046, pad=0.04)
     _cbar.outline.set_edgecolor("#1d4ed8"); _cbar.ax.yaxis.set_tick_params(color="#1d4ed8")
-    _plt.setp(_plt.getp(_cbar.ax.axes, "yticklabels"), color="#0f172a", fontsize=6.5)
+    _plt.setp(_plt.getp(_cbar.ax.axes, "yticklabels"), color="#1e3a8a", fontsize=6.5)
     _plt.tight_layout()
     _c1, _c2 = st.columns([1.25, 1])
     with _c1:
@@ -353,8 +378,8 @@ with tab2:
     _c_fig.patch.set_alpha(0.0); _c_ax.patch.set_alpha(0.0)
     _c_im = _c_ax.imshow(_c_cm, cmap=_c_cmap)
     _c_ax.set_xticks(range(2)); _c_ax.set_yticks(range(2))
-    _c_ax.set_xticklabels(_c_labels, rotation=0, ha="center", color="#0f172a", fontsize=7.5, fontweight="bold")
-    _c_ax.set_yticklabels(_c_labels, color="#0f172a", fontsize=7.5, fontweight="bold")
+    _c_ax.set_xticklabels(_c_labels, rotation=0, ha="center", color="#1e3a8a", fontsize=7.5, fontweight="bold")
+    _c_ax.set_yticklabels(_c_labels, color="#1e3a8a", fontsize=7.5, fontweight="bold")
     _c_ax.xaxis.set_label_position("top"); _c_ax.xaxis.tick_top()
     _c_ax.tick_params(colors="#38bdf8", length=2)
     for _sp in _c_ax.spines.values():
@@ -365,10 +390,10 @@ with tab2:
     _c_thresh = _c_cm.max() * 0.55
     for _i in range(2):
         for _j in range(2):
-            _c_ax.text(_j, _i, f"{_c_cm[_i, _j]}", ha="center", va="center", color="#ffffff" if _c_cm[_i, _j] > _c_thresh else "#0f172a", fontweight="bold", fontsize=8.5)
+            _c_ax.text(_j, _i, f"{_c_cm[_i, _j]}", ha="center", va="center", color="#ffffff" if _c_cm[_i, _j] > _c_thresh else "#1e3a8a", fontweight="bold", fontsize=8.5)
     _c_cbar = _c_fig.colorbar(_c_im, ax=_c_ax, fraction=0.046, pad=0.04)
     _c_cbar.outline.set_edgecolor("#1d4ed8"); _c_cbar.ax.yaxis.set_tick_params(color="#1d4ed8")
-    _plt2.setp(_plt2.getp(_c_cbar.ax.axes, "yticklabels"), color="#0f172a", fontsize=6.5)
+    _plt2.setp(_plt2.getp(_c_cbar.ax.axes, "yticklabels"), color="#1e3a8a", fontsize=6.5)
     _plt2.tight_layout()
     _rc1, _rc2 = st.columns([1.2, 1])
     with _rc1:
