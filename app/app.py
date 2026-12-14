@@ -205,7 +205,6 @@ if not st.session_state.started:
             st.rerun()
     with right_col:
         st.markdown(
-            '<div style="background-color:#f3ece1;border:1.5px solid #d9cbb8;border-radius:18px;padding:14px;box-shadow:0 10px 28px rgba(7,37,56,0.08);">',
             unsafe_allow_html=True,
         )
         _hero_img = Path(__file__).resolve().parent / "assets" / "eye_hero.png"; st.image(str(_hero_img) if _hero_img.exists() else "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Human_eye_with_blood_vessels.jpg/640px-Human_eye_with_blood_vessels.jpg", use_container_width=True)
