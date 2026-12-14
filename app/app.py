@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 
 import json
@@ -234,6 +234,16 @@ _plt.tight_layout()
 _c1, _c2 = st.columns([1.25, 1])
 with _c1:
     st.pyplot(_fig, transparent=True)
+    _tp = _np.diag(_cm).astype(float)
+    _fp = _np.sum(_cm, axis=0) - _tp
+    _fn = _np.sum(_cm, axis=1) - _tp
+    _f1_cls = _np.divide(2 * _tp, 2 * _tp + _fp + _fn, out=_np.zeros_like(_tp), where=(2 * _tp + _fp + _fn) > 0)
+    _macro_f1 = float(_np.mean(_f1_cls)) * 100.0
+    _weighted_f1 = float(_np.sum(_f1_cls * _np.sum(_cm, axis=1)) / _np.sum(_cm)) * 100.0
+    _m1, _m2 = st.columns(2)
+    _m1.metric("Macro F1-Score", f"{_macro_f1:.1f}%")
+    _m2.metric("Weighted F1-Score", f"{_weighted_f1:.1f}%")
+    st.caption(" | ".join([f"{_lbl}: {_val*100:.1f}%" for _lbl, _val in zip(_labels, _f1_cls)]))
 with _c2:
     _acc = float(_np.trace(_cm)) / float(_np.sum(_cm)) * 100.0
     st.metric("Overall Validation Accuracy", f"{_acc:.1f}%")
