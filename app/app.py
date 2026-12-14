@@ -111,7 +111,7 @@ st.markdown("""
     [data-testid="stFileUploader"] section { background-color: #f3ece1 !important; border: 1.5px dashed #0b3d59 !important; }
     [data-testid="stFileUploader"] section span:not(button span), [data-testid="stFileUploader"] section small { color: #072538 !important; } [data-testid="stFileUploader"] section button, [data-testid="stFileUploader"] section button * { color: #faf6f0 !important; fill: #faf6f0 !important; }
     [data-testid="stAlert"], div[role="alert"], .stAlert > div { background-color: #0b3d59 !important; border: 1.5px solid #072538 !important; border-radius: 10px !important; }
-    [data-testid="stAlert"] *, div[role="alert"] *, .stAlert * { color: #faf6f0 !important; }
+    .stApp [data-testid="stAlert"] *, .stApp [data-testid="stAlertContainer"] *, .stApp div[role="alert"] *, .stApp [data-testid="stAlert"] p, .stApp [data-testid="stAlert"] strong, .stApp [data-testid="stAlertContainer"] p, .stApp [data-testid="stAlertContainer"] strong { color: #faf6f0 !important; }
     div[data-baseweb="tab-list"] { background-color: #f3ece1 !important; border-radius: 10px; padding: 4px; border: 1px solid #d9cbb8; }
     div[data-baseweb="tab-highlight"] { background-color: #0b3d59 !important; }
     button[data-baseweb="tab"] * { color: #0b3d59 !important; font-weight: 600 !important; }
@@ -139,7 +139,7 @@ st.markdown("""
     [data-testid="stFileUploader"] section { background-color: #f3ece1 !important; border: 1.5px dashed #0b3d59 !important; }
     [data-testid="stFileUploader"] section span:not(button span), [data-testid="stFileUploader"] section small { color: #072538 !important; } [data-testid="stFileUploader"] section button, [data-testid="stFileUploader"] section button * { color: #faf6f0 !important; fill: #faf6f0 !important; }
     [data-testid="stAlert"], div[role="alert"], .stAlert > div { background-color: #0b3d59 !important; border: 1.5px solid #072538 !important; border-radius: 10px !important; }
-    [data-testid="stAlert"] *, div[role="alert"] *, .stAlert * { color: #faf6f0 !important; }
+    .stApp [data-testid="stAlert"] *, .stApp [data-testid="stAlertContainer"] *, .stApp div[role="alert"] *, .stApp [data-testid="stAlert"] p, .stApp [data-testid="stAlert"] strong, .stApp [data-testid="stAlertContainer"] p, .stApp [data-testid="stAlertContainer"] strong { color: #faf6f0 !important; }
     div[data-baseweb="tab-list"] { background-color: #f3ece1 !important; border-radius: 10px; padding: 4px; border: 1px solid #d9cbb8; }
     button[data-baseweb="tab"] * { color: #0b3d59 !important; font-weight: 600 !important; }
     button[data-baseweb="tab"][aria-selected="true"] { background-color: #0b3d59 !important; border-radius: 8px !important; }
