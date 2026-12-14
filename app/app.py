@@ -254,19 +254,19 @@ with tab1:
             st.subheader("4. 5-Stage Diabetic Retinopathy Classification Chart")
             stage_names = ["No DR", "Mild", "Moderate", "Severe", "Proliferative DR"]
             stage_vals = [float(probs.get(s, 0.0)) * 100.0 for s in stage_names]
-            stage_colors = ["#22c55e", "#eab308", "#f97316", "#ef4444", "#a855f7"]
-            fig, ax = plt.subplots(figsize=(8, 3.2), facecolor="#0e1117")
-            ax.set_facecolor("#0e1117")
+            stage_colors = ["#5fa8c9", "#2c7da0", "#135d82", "#0b3d59", "#072538"]
+            fig, ax = plt.subplots(figsize=(8, 3.2), facecolor="#f3ece1")
+            ax.set_facecolor("#f3ece1")
             bars = ax.barh(stage_names[::-1], stage_vals[::-1], color=stage_colors[::-1], height=0.55)
             ax.set_xlim(0, 112)
-            ax.set_xlabel("Model Confidence (%)", color="#e5e7eb", fontsize=10)
-            ax.tick_params(colors="#e5e7eb", labelsize=10)
+            ax.set_xlabel("Model Confidence (%)", color="#072538", fontsize=10)
+            ax.tick_params(colors="#072538", labelsize=10)
             for sp in ["top", "right"]:
                 ax.spines[sp].set_visible(False)
             for sp in ["bottom", "left"]:
-                ax.spines[sp].set_color("#374151")
+                ax.spines[sp].set_color("#b8a994")
             for bar, val in zip(bars, stage_vals[::-1]):
-                ax.text(val + 1.8, bar.get_y() + bar.get_height() / 2, f"{val:.1f}%", va="center", color="#f9fafb", fontweight="bold", fontsize=10)
+                ax.text(val + 1.8, bar.get_y() + bar.get_height() / 2, f"{val:.1f}%", va="center", color="#072538", fontweight="bold", fontsize=10)
             plt.tight_layout()
             st.pyplot(fig)
             plt.close(fig)
@@ -385,13 +385,13 @@ with tab2:
             ordered_vals = [shap_vals[i] for i in order]
             bar_colors = ["#ef4444" if v > 0 else "#22c55e" for v in ordered_vals]
 
-            fig2, ax2 = plt.subplots(figsize=(8, 3.8), facecolor="#0e1117")
+            fig2, ax2 = plt.subplots(figsize=(8, 3.8), facecolor="#f3ece1")
             ax2.set_facecolor("#0e1117")
             bars2 = ax2.barh(ordered_labels[::-1], ordered_vals[::-1], color=bar_colors[::-1], height=0.55)
             ax2.axvline(0, color="#6b7280", linestyle="--", linewidth=1)
             max_abs = max(0.25, float(np.max(np.abs(ordered_vals))) * 1.28)
             ax2.set_xlim(-max_abs, max_abs)
-            ax2.set_xlabel("SHAP Impact on Diabetes Risk (Red = Increases Risk, Green = Lowers Risk)", color="#e5e7eb", fontsize=9.5)
+            ax2.set_xlabel("SHAP Impact on Diabetes Risk (Red = Increases Risk, Green = Lowers Risk)", color="#072538", fontsize=9.5)
             ax2.tick_params(colors="#e5e7eb", labelsize=9.5)
             for sp in ["top", "right"]:
                 ax2.spines[sp].set_visible(False)
@@ -400,7 +400,7 @@ with tab2:
             for bar, val in zip(bars2, ordered_vals[::-1]):
                 offset = 0.015 * max_abs if val >= 0 else -0.015 * max_abs
                 ha = "left" if val >= 0 else "right"
-                ax2.text(val + offset, bar.get_y() + bar.get_height() / 2, f"{val:+.3f}", va="center", ha=ha, color="#f9fafb", fontweight="bold", fontsize=9)
+                ax2.text(val + offset, bar.get_y() + bar.get_height() / 2, f"{val:+.3f}", va="center", ha=ha, color="#072538", fontweight="bold", fontsize=9)
             plt.tight_layout()
             st.pyplot(fig2)
             plt.close(fig2)
