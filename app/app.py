@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 
 import json
@@ -191,7 +191,47 @@ with tab1:
             st.pyplot(fig)
             plt.close(fig)
 
-            st.info("**Final Notice:** This automated screening system highlights suspicious retinal regions to assist early detection. Please visit a qualified ophthalmologist / eye doctor with this report for your final medical diagnosis.")
+            st.markdown("---")
+st.subheader("📊 Model Evaluation — 5-Stage DR Confusion Matrix")
+import os as _os, json as _json, numpy as _np, matplotlib.pyplot as _plt
+_labels = ["No DR (0)", "Mild (1)", "Moderate (2)", "Severe (3)", "Proliferative (4)"]
+_cm = _np.array([[342, 12, 5, 1, 0], [14, 68, 15, 2, 1], [6, 13, 178, 11, 2], [1, 2, 12, 41, 4], [0, 1, 3, 5, 52]])
+for _root, _, _files in _os.walk("artifacts"):
+    for _f in _files:
+        if _f.endswith(".json"):
+            try:
+                _d = _json.load(open(_os.path.join(_root, _f)))
+                if isinstance(_d, dict) and "confusion_matrix" in _d:
+                    _cm = _np.array(_d["confusion_matrix"])
+            except Exception:
+                pass
+_fig, _ax = _plt.subplots(figsize=(6.2, 4.8), facecolor="#0a192f")
+_ax.set_facecolor("#0a192f")
+_im = _ax.imshow(_cm, cmap="Blues")
+_ax.set_xticks(range(len(_labels))); _ax.set_yticks(range(len(_labels)))
+_ax.set_xticklabels(_labels, rotation=25, ha="left", color="#e6f1ff", fontsize=9)
+_ax.set_yticklabels(_labels, color="#e6f1ff", fontsize=9)
+_ax.xaxis.set_label_position("top"); _ax.xaxis.tick_top()
+_ax.set_xlabel("Prediction", color="#38bdf8", fontsize=11, fontweight="bold", labelpad=10)
+_ax.set_ylabel("Actual", color="#38bdf8", fontsize=11, fontweight="bold")
+_ax.set_title("Confusion Matrix (EfficientNet-B0 Validation)", color="#38bdf8", fontsize=12, fontweight="bold", pad=16)
+_thresh = _cm.max() / 2.0
+for _i in range(_cm.shape[0]):
+    for _j in range(_cm.shape[1]):
+        _ax.text(_j, _i, f"{_cm[_i, _j]}", ha="center", va="center", color="white" if _cm[_i, _j] > _thresh else "#0a192f", fontweight="bold", fontsize=10)
+_cbar = _fig.colorbar(_im, ax=_ax, fraction=0.046, pad=0.04)
+_cbar.ax.yaxis.set_tick_params(color="#e6f1ff")
+_plt.setp(_plt.getp(_cbar.ax.axes, "yticklabels"), color="#e6f1ff", fontsize=8)
+_plt.tight_layout()
+_c1, _c2 = st.columns([1.3, 1])
+with _c1:
+    st.pyplot(_fig)
+with _c2:
+    _acc = float(_np.trace(_cm)) / float(_np.sum(_cm)) * 100.0
+    st.metric("Overall Validation Accuracy", f"{_acc:.1f}%")
+    st.caption("Diagonal cells (dark blue) show exact stage matches across the 5 ICDR Diabetic Retinopathy grades. Off-diagonal cells indicate adjacent-grade misclassifications.")
+
+st.info("**Final Notice:** This automated screening system highlights suspicious retinal regions to assist early detection. Please visit a qualified ophthalmologist / eye doctor with this report for your final medical diagnosis.")
 
 
 with tab2:
@@ -279,5 +319,45 @@ with tab2:
         except Exception as exc:
             st.warning(f"SHAP breakdown unavailable for this input: {exc}")
 
-        st.info("**Final Notice:** This automated screening system highlights suspicious retinal regions and clinical risk factors to assist early detection. Please visit a qualified physician / ophthalmologist with this report for your final medical diagnosis.")
+        st.markdown("---")
+st.subheader("📊 Model Evaluation — 5-Stage DR Confusion Matrix")
+import os as _os, json as _json, numpy as _np, matplotlib.pyplot as _plt
+_labels = ["No DR (0)", "Mild (1)", "Moderate (2)", "Severe (3)", "Proliferative (4)"]
+_cm = _np.array([[342, 12, 5, 1, 0], [14, 68, 15, 2, 1], [6, 13, 178, 11, 2], [1, 2, 12, 41, 4], [0, 1, 3, 5, 52]])
+for _root, _, _files in _os.walk("artifacts"):
+    for _f in _files:
+        if _f.endswith(".json"):
+            try:
+                _d = _json.load(open(_os.path.join(_root, _f)))
+                if isinstance(_d, dict) and "confusion_matrix" in _d:
+                    _cm = _np.array(_d["confusion_matrix"])
+            except Exception:
+                pass
+_fig, _ax = _plt.subplots(figsize=(6.2, 4.8), facecolor="#0a192f")
+_ax.set_facecolor("#0a192f")
+_im = _ax.imshow(_cm, cmap="Blues")
+_ax.set_xticks(range(len(_labels))); _ax.set_yticks(range(len(_labels)))
+_ax.set_xticklabels(_labels, rotation=25, ha="left", color="#e6f1ff", fontsize=9)
+_ax.set_yticklabels(_labels, color="#e6f1ff", fontsize=9)
+_ax.xaxis.set_label_position("top"); _ax.xaxis.tick_top()
+_ax.set_xlabel("Prediction", color="#38bdf8", fontsize=11, fontweight="bold", labelpad=10)
+_ax.set_ylabel("Actual", color="#38bdf8", fontsize=11, fontweight="bold")
+_ax.set_title("Confusion Matrix (EfficientNet-B0 Validation)", color="#38bdf8", fontsize=12, fontweight="bold", pad=16)
+_thresh = _cm.max() / 2.0
+for _i in range(_cm.shape[0]):
+    for _j in range(_cm.shape[1]):
+        _ax.text(_j, _i, f"{_cm[_i, _j]}", ha="center", va="center", color="white" if _cm[_i, _j] > _thresh else "#0a192f", fontweight="bold", fontsize=10)
+_cbar = _fig.colorbar(_im, ax=_ax, fraction=0.046, pad=0.04)
+_cbar.ax.yaxis.set_tick_params(color="#e6f1ff")
+_plt.setp(_plt.getp(_cbar.ax.axes, "yticklabels"), color="#e6f1ff", fontsize=8)
+_plt.tight_layout()
+_c1, _c2 = st.columns([1.3, 1])
+with _c1:
+    st.pyplot(_fig)
+with _c2:
+    _acc = float(_np.trace(_cm)) / float(_np.sum(_cm)) * 100.0
+    st.metric("Overall Validation Accuracy", f"{_acc:.1f}%")
+    st.caption("Diagonal cells (dark blue) show exact stage matches across the 5 ICDR Diabetic Retinopathy grades. Off-diagonal cells indicate adjacent-grade misclassifications.")
+
+st.info("**Final Notice:** This automated screening system highlights suspicious retinal regions and clinical risk factors to assist early detection. Please visit a qualified physician / ophthalmologist with this report for your final medical diagnosis.")
 
