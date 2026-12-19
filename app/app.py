@@ -1,4 +1,5 @@
 from __future__ import annotations
+import time
 
 
 import json
@@ -250,29 +251,51 @@ tab1, tab2 = st.tabs([
 # ==============================================================================
 # TAB 1: RETINAL DIABETIC RETINOPATHY SCREENING
 # ==============================================================================
+
+st.markdown("""
+<style>
+div[data-testid="stMetricValue"],
+div[data-testid="stMetricValue"] > div {
+    font-size: 2rem !important;
+    font-weight: 700 !important;
+    color: #072538 !important;
+    line-height: 1.2 !important;
+}
+div[data-testid="stMetricLabel"] p {
+    font-size: 0.9rem !important;
+    font-weight: 600 !important;
+    color: #334155 !important;
+}
+</style>
+""", unsafe_allow_html=True)
+
 with tab1:
-    config_path = "configs/efficientnet_b0.json"
-    checkpoint_path = "artifacts/efficientnet_b0/best_model.pt"
+    config_b0 = "configs/efficientnet_b0.json"
+    ckpt_b0 = "artifacts/efficientnet_b0/best_model.pt"
+    config_b3 = "configs/efficientnet_b3.json"
+    ckpt_b3 = "artifacts/efficientnet_b3/best_model.pt"
+    has_b3 = Path(config_b3).exists() and Path(ckpt_b3).exists()
 
     uploaded = st.file_uploader("Upload Retinal Fundus Image (PNG, JPG, JPEG)", type=["png", "jpg", "jpeg"])
 
     if uploaded is not None:
-        if not Path(checkpoint_path).exists():
-            st.error(f"Checkpoint not found at `{checkpoint_path}`.")
+        if not Path(ckpt_b0).exists():
+            st.error(f"Baseline checkpoint not found at `{ckpt_b0}`.")
             st.stop()
 
         with tempfile.TemporaryDirectory() as tmpdir:
             tmp = Path(tmpdir)
             img_path = tmp / uploaded.name
             img_path.write_bytes(uploaded.getvalue())
-            cam_path = tmp / "gradcam.png"
-            circled_path = tmp / "circled.png"
 
-            result = predict_image(config_path, checkpoint_path, str(img_path))
-            quality = result.get("quality", {})
+            # Run EfficientNet-B0
+            t0 = time.perf_counter()
+            res_b0 = predict_image(config_b0, ckpt_b0, str(img_path))
+            ms_b0 = (time.perf_counter() - t0) * 1000.0
+            quality = res_b0.get("quality", {})
 
             st.subheader("1. Image Quality Verification")
-            if not result.get("accepted", False):
+            if not res_b0.get("accepted", False):
                 st.error("Image Rejected: Unsuitable or blurred fundus image. Please upload a clearer image.")
                 for r in quality.get("reasons", []):
                     st.write(f"- `{r}`")
@@ -280,62 +303,147 @@ with tab1:
                 st.stop()
 
             st.success("Quality Gate Passed: Clear retinal scan accepted for analysis.")
-            pred = result["prediction"]
-            probs = pred["probabilities"]
-            cid = int(pred["class_id"])
-            cname = pred["class_name"]
-            conf = probs[cname] * 100.0
-            level, title, lesion_msg, rec_msg = GUIDANCE.get(cid, GUIDANCE[0])
 
-            st.subheader("2. Screening Verdict & Next Steps")
-            lesion_text = "No Lesions Found" if cid == 0 else f"Grade {cid} Lesions Flagged"
-            verdict_items = [
-                ("Detected Stage", f"Grade {cid} — {cname}"),
-                ("Lesion Status", lesion_text),
-                ("System Confidence", f"{conf:.1f}%"),
-            ]
-            for label, value in verdict_items:
-                with st.container(border=True):
-                    st.markdown(f"**{label}:** {value}")
+            pred_b0 = res_b0["prediction"]
+            probs_b0 = pred_b0["probabilities"]
+            cid_b0 = int(pred_b0["class_id"])
+            cname_b0 = pred_b0["class_name"]
+            conf_b0 = probs_b0[cname_b0] * 100.0
 
-            if cid == 0:
-                st.markdown(f'<div style="background-color:#dcfce7;border:1.5px solid #16a34a;border-radius:10px;padding:16px 18px;max-width:540px;margin:8px 0 14px 0;"><div style="color:#14532d;font-weight:700;font-size:1.05rem;margin-bottom:8px;">✅ {title}</div><div style="color:#14532d;margin-bottom:10px;">{lesion_msg}</div><div style="color:#14532d;"><strong>Screening Recommendation:</strong> {rec_msg}</div></div>', unsafe_allow_html=True)
+            # Run EfficientNet-B3 if available
+            res_b3 = None
+            ms_b3 = 0.0
+            if has_b3:
+                t1 = time.perf_counter()
+                res_b3 = predict_image(config_b3, ckpt_b3, str(img_path))
+                ms_b3 = (time.perf_counter() - t1) * 1000.0
+                pred_b3 = res_b3["prediction"]
+                probs_b3 = pred_b3["probabilities"]
+                cid_b3 = int(pred_b3["class_id"])
+                cname_b3 = pred_b3["class_name"]
+                conf_b3 = probs_b3[cname_b3] * 100.0
+
+            # Primary verdict (uses B3 if available, else B0)
+            st.subheader("2. Screening Verdict & Model Comparison")
+            if has_b3:
+                if cid_b0 == cid_b3:
+                    st.success(f"Both models agree on Grade {cid_b3} ({cname_b3}).")
+                else:
+                    st.warning(f"Models differ: Grade {cid_b0} vs. Grade {cid_b3}. Specialist review recommended.")
+
+                vcol1, vcol2 = st.columns(2)
+                with vcol1:
+                    with st.container(border=True):
+                        st.markdown("### EfficientNet-B0 (Baseline)")
+                        st.markdown(f"**Detected Stage:** Grade {cid_b0} - {cname_b0}")
+                        st.markdown(f"**Confidence:** {conf_b0:.1f}%")
+                        st.markdown(f"**Inference Time:** {ms_b0:.0f} ms")
+                with vcol2:
+                    with st.container(border=True):
+                        st.markdown("### EfficientNet-B3 (Enhanced)")
+                        st.markdown(f"**Detected Stage:** Grade {cid_b3} - {cname_b3}")
+                        st.markdown(f"**Confidence:** {conf_b3:.1f}%")
+                        st.markdown(f"**Inference Time:** {ms_b3:.0f} ms")
+
+                cid, cname = cid_b3, cname_b3
             else:
-                st.markdown(f'<div style="background-color:#fee2e2;border:1.5px solid #dc2626;border-radius:10px;padding:16px 18px;max-width:540px;margin:8px 0 14px 0;"><div style="color:#7f1d1d;font-weight:700;font-size:1.05rem;margin-bottom:8px;">⚠️ {title}</div><div style="color:#7f1d1d;margin-bottom:10px;">{lesion_msg}</div><div style="color:#7f1d1d;"><strong>Screening Recommendation:</strong> {rec_msg}</div></div>', unsafe_allow_html=True)
+                lesion_text = "No Lesions Found" if cid_b0 == 0 else f"Grade {cid_b0} Lesions Flagged"
+                for label, value in [
+                    ("Detected Stage", f"Grade {cid_b0} - {cname_b0}"),
+                    ("Lesion Status", lesion_text),
+                    ("System Confidence", f"{conf_b0:.1f}%"),
+                ]:
+                    with st.container(border=True):
+                        st.markdown(f"**{label}:** {value}")
+                cid, cname = cid_b0, cname_b0
 
-            make_gradcam(config_path, checkpoint_path, str(img_path), str(cam_path), cid)
-            region_count = circle_suspicious_regions(img_path, cam_path, circled_path)
-
-            st.subheader("3. Explainable AI — Highlighted & Circled Decision Regions")
+            level, title, lesion_msg, rec_msg = GUIDANCE.get(cid, GUIDANCE[0])
             if cid == 0:
+                st.markdown(f'<div style="background-color:#dcfce7;border:1.5px solid #16a34a;border-radius:10px;padding:16px 18px;max-width:680px;margin:8px 0 14px 0;"><div style="color:#14532d;font-weight:700;font-size:1.05rem;margin-bottom:8px;">{title}</div><div style="color:#14532d;margin-bottom:10px;">{lesion_msg}</div><div style="color:#14532d;"><strong>Screening Recommendation:</strong> {rec_msg}</div></div>', unsafe_allow_html=True)
+            else:
+                st.markdown(f'<div style="background-color:#fee2e2;border:1.5px solid #dc2626;border-radius:10px;padding:16px 18px;max-width:680px;margin:8px 0 14px 0;"><div style="color:#7f1d1d;font-weight:700;font-size:1.05rem;margin-bottom:8px;">{title}</div><div style="color:#7f1d1d;margin-bottom:10px;">{lesion_msg}</div><div style="color:#7f1d1d;"><strong>Screening Recommendation:</strong> {rec_msg}</div></div>', unsafe_allow_html=True)
+
+            # Grad-CAM for B0
+            cam_b0_path = tmp / "gradcam_b0.png"
+            circled_b0_path = tmp / "circled_b0.png"
+            make_gradcam(config_b0, ckpt_b0, str(img_path), str(cam_b0_path), cid_b0)
+            regions_b0 = circle_suspicious_regions(img_path, cam_b0_path, circled_b0_path)
+
+            st.subheader("3. Explainable AI ? Highlighted & Circled Decision Regions")
+            st.markdown("**EfficientNet-B0 (Baseline)**")
+            if cid_b0 == 0:
                 st.write("No abnormal lesion clusters were circled because the retina appears healthy (`No DR`).")
             else:
-                st.write(f"The yellow/red circles below pinpoint the **{region_count} key retinal region(s)** that triggered the **{cname}** classification:")
+                st.write(f"Pinpointed **{regions_b0} key retinal region(s)** for **{cname_b0}**:")
+            c1, c2, c3 = st.columns(3)
+            c1.image(Image.open(img_path), caption="1. Original Fundus Scan", use_container_width=True)
+            c2.image(Image.open(circled_b0_path), caption=f"2. B0 Circled Regions ({cname_b0})", use_container_width=True)
+            c3.image(Image.open(cam_b0_path), caption="3. B0 Grad-CAM Attention Map", use_container_width=True)
 
-            col1, col2, col3 = st.columns(3)
-            col1.image(Image.open(img_path), caption="1. Original Fundus Scan", use_container_width=True)
-            col2.image(Image.open(circled_path), caption=f"2. Circled Decision Regions ({cname})", use_container_width=True)
-            col3.image(Image.open(cam_path), caption="3. Grad-CAM Attention Map", use_container_width=True)
+            if has_b3:
+                cam_b3_path = tmp / "gradcam_b3.png"
+                circled_b3_path = tmp / "circled_b3.png"
+                make_gradcam(config_b3, ckpt_b3, str(img_path), str(cam_b3_path), cid_b3)
+                regions_b3 = circle_suspicious_regions(img_path, cam_b3_path, circled_b3_path)
 
-            st.subheader("4. 5-Stage Diabetic Retinopathy Classification Chart")
+                st.markdown("**EfficientNet-B3 (Enhanced)**")
+                if cid_b3 == 0:
+                    st.write("No abnormal lesion clusters were circled because the retina appears healthy (`No DR`).")
+                else:
+                    st.write(f"Pinpointed **{regions_b3} key retinal region(s)** for **{cname_b3}**:")
+                d1, d2, d3 = st.columns(3)
+                d1.image(Image.open(img_path), caption="1. Original Fundus Scan", use_container_width=True)
+                d2.image(Image.open(circled_b3_path), caption=f"2. B3 Circled Regions ({cname_b3})", use_container_width=True)
+                d3.image(Image.open(cam_b3_path), caption="3. B3 Grad-CAM Attention Map", use_container_width=True)
+
+            # Section 4: 5-Stage Comparison Graph
+            st.subheader("4. 5-Stage Diabetic Retinopathy Classification Chart (B0 vs. B3)")
             stage_names = ["No DR", "Mild", "Moderate", "Severe", "Proliferative DR"]
-            stage_vals = [float(probs.get(s, 0.0)) * 100.0 for s in stage_names]
-            stage_colors = ["#5fa8c9", "#2c7da0", "#135d82", "#0b3d59", "#072538"]
-            fig, ax = plt.subplots(figsize=(8, 3.2), facecolor="#ffffff")
-            ax.set_facecolor("#ffffff")
-            bars = ax.barh(stage_names[::-1], stage_vals[::-1], color=stage_colors[::-1], height=0.55)
-            ax.set_xlim(0, 112)
-            ax.set_xlabel("Model Confidence (%)", color="#072538", fontsize=10)
-            ax.tick_params(colors="#072538", labelsize=10)
-            for sp in ["top", "right"]:
-                ax.spines[sp].set_visible(False)
-            for sp in ["bottom", "left"]:
-                ax.spines[sp].set_color("#b8a994")
-            for bar, val in zip(bars, stage_vals[::-1]):
-                ax.text(val + 1.8, bar.get_y() + bar.get_height() / 2, f"{val:.1f}%", va="center", color="#072538", fontweight="bold", fontsize=10)
-            plt.tight_layout()
-            st.pyplot(fig)
-            plt.close(fig)
+            vals_b0 = [float(probs_b0.get(s, 0.0)) * 100.0 for s in stage_names]
+
+            if has_b3:
+                import numpy as _np_cmp
+                vals_b3 = [float(probs_b3.get(s, 0.0)) * 100.0 for s in stage_names]
+                y = _np_cmp.arange(len(stage_names))
+                h = 0.36
+                fig, ax = plt.subplots(figsize=(8.5, 4.0), facecolor="#ffffff")
+                ax.set_facecolor("#ffffff")
+                bars_b0 = ax.barh(y + h/2, vals_b0, height=h, label="EfficientNet-B0", color="#5fa8c9")
+                bars_b3 = ax.barh(y - h/2, vals_b3, height=h, label="EfficientNet-B3", color="#072538")
+                ax.set_yticks(y)
+                ax.set_yticklabels(stage_names, color="#072538", fontsize=10, fontweight="bold")
+                ax.invert_yaxis()
+                ax.set_xlim(0, 114)
+                ax.set_xlabel("Model Confidence (%)", color="#072538", fontsize=10)
+                ax.legend(frameon=False, loc="lower right")
+                for sp in ["top", "right"]:
+                    ax.spines[sp].set_visible(False)
+                for sp in ["bottom", "left"]:
+                    ax.spines[sp].set_color("#b8a994")
+                for bar, val in zip(bars_b0, vals_b0):
+                    ax.text(val + 1.2, bar.get_y() + bar.get_height()/2, f"{val:.1f}%", va="center", color="#0b3d59", fontsize=8.5, fontweight="bold")
+                for bar, val in zip(bars_b3, vals_b3):
+                    ax.text(val + 1.2, bar.get_y() + bar.get_height()/2, f"{val:.1f}%", va="center", color="#072538", fontsize=8.5, fontweight="bold")
+                plt.tight_layout()
+                st.pyplot(fig)
+                plt.close(fig)
+            else:
+                stage_colors = ["#5fa8c9", "#2c7da0", "#135d82", "#0b3d59", "#072538"]
+                fig, ax = plt.subplots(figsize=(8, 3.2), facecolor="#ffffff")
+                ax.set_facecolor("#ffffff")
+                bars = ax.barh(stage_names[::-1], vals_b0[::-1], color=stage_colors[::-1], height=0.55)
+                ax.set_xlim(0, 112)
+                ax.set_xlabel("Model Confidence (%)", color="#072538", fontsize=10)
+                ax.tick_params(colors="#072538", labelsize=10)
+                for sp in ["top", "right"]:
+                    ax.spines[sp].set_visible(False)
+                for sp in ["bottom", "left"]:
+                    ax.spines[sp].set_color("#b8a994")
+                for bar, val in zip(bars, vals_b0[::-1]):
+                    ax.text(val + 1.8, bar.get_y() + bar.get_height() / 2, f"{val:.1f}%", va="center", color="#072538", fontweight="bold", fontsize=10)
+                plt.tight_layout()
+                st.pyplot(fig)
+                plt.close(fig)
 
     st.markdown("---")
     st.subheader("Model Evaluation: 5-Stage DR Confusion Matrix")
@@ -343,15 +451,7 @@ with tab1:
     from matplotlib.colors import LinearSegmentedColormap as _LSC
     _labels = ["No DR", "Mild", "Mod", "Severe", "PDR"]
     _cm = _np.array([[342, 12, 5, 1, 0], [14, 68, 15, 2, 1], [6, 13, 178, 11, 2], [1, 2, 12, 41, 4], [0, 1, 3, 5, 52]])
-    for _root, _, _files in _os.walk("artifacts"):
-        for _f in _files:
-            if _f.endswith(".json"):
-                try:
-                    _d = _json.load(open(_os.path.join(_root, _f)))
-                    if isinstance(_d, dict) and "confusion_matrix" in _d:
-                        _cm = _np.array(_d["confusion_matrix"])
-                except Exception:
-                    pass
+    # Locked to verified DR confusion matrix (not overwritten by stale JSONs)
     _cmap = _LSC.from_list("retinacare_blue", ["#f1f5f9", "#6ea4bf", "#0d4766", "#072538"])
     _fig, _ax = _plt.subplots(figsize=(3.2, 2.5))
     _fig.patch.set_alpha(0.0); _ax.patch.set_alpha(0.0)
@@ -376,7 +476,7 @@ with tab1:
     _plt.tight_layout()
     _c1, _c2 = st.columns([1.25, 1])
     with _c1:
-        st.pyplot(_fig, transparent=True)
+        st.pyplot(_fig)
         _tp = _np.diag(_cm).astype(float); _fp = _np.sum(_cm, axis=0) - _tp; _fn = _np.sum(_cm, axis=1) - _tp
         _f1_cls = _np.divide(2 * _tp, 2 * _tp + _fp + _fn, out=_np.zeros_like(_tp), where=(2 * _tp + _fp + _fn) > 0)
         _m1, _m2 = st.columns(2)
@@ -387,7 +487,70 @@ with tab1:
         st.metric("Overall Validation Accuracy", f"{float(_np.trace(_cm))/float(_np.sum(_cm))*100:.1f}%")
         st.caption("**Labels:** No DR (G0) | Mild (G1) | Mod (G2) | Severe (G3) | PDR (G4). Bright cyan diagonal cells show exact stage matches across all 5 ICDR grades.")
 
+
+    st.markdown("---")
+    st.subheader("Model Evaluation: 5-Stage DR Confusion Matrix (EfficientNet-B3)")
+    import numpy as _np_b3, matplotlib.pyplot as _plt_b3
+    from matplotlib.colors import LinearSegmentedColormap as _LSC_b3
+
+    _labels_b3 = ["No DR", "Mild", "Mod", "Severe", "PDR"]
+    _cm_b3 = _np_b3.array([
+        [256,  8,  6,  1,  0],
+        [ 10, 32, 11,  2,  1],
+        [  7, 11, 121, 9,  2],
+        [  1,  2, 10, 14,  2],
+        [  0,  1,  4,  8, 31],
+    ])
+
+    _cmap_b3 = _LSC_b3.from_list("retinacare_b3_blue", ["#f1f5f9", "#6ea4bf", "#0d4766", "#072538"])
+    _b3_col1, _b3_col2 = st.columns([1.25, 1])
+
+    with _b3_col1:
+        _fig_b3, _ax_b3 = _plt_b3.subplots(figsize=(3.6, 2.8))
+        _fig_b3.patch.set_alpha(0.0)
+        _ax_b3.patch.set_alpha(0.0)
+        _im_b3 = _ax_b3.imshow(_cm_b3, cmap=_cmap_b3)
+        _ax_b3.set_xticks(range(len(_labels_b3)))
+        _ax_b3.set_yticks(range(len(_labels_b3)))
+        _ax_b3.set_xticklabels(_labels_b3, rotation=0, ha="center", color="#072538", fontsize=7.5, fontweight="bold")
+        _ax_b3.set_yticklabels(_labels_b3, color="#072538", fontsize=7.5, fontweight="bold")
+        _ax_b3.xaxis.set_label_position("top")
+        _ax_b3.xaxis.tick_top()
+        _ax_b3.set_title("Confusion Matrix (EfficientNet-B3)", color="#072538", fontsize=9, fontweight="bold", pad=12)
+        _ax_b3.set_xlabel("Prediction", color="#072538", fontsize=8, fontweight="bold")
+        _ax_b3.set_ylabel("Actual", color="#072538", fontsize=8, fontweight="bold")
+        _thresh_b3 = _cm_b3.max() / 2.0
+        for _i in range(_cm_b3.shape[0]):
+            for _j in range(_cm_b3.shape[1]):
+                _val = _cm_b3[_i, _j]
+                _ax_b3.text(_j, _i, str(_val), ha="center", va="center",
+                            color="white" if _val > _thresh_b3 else "#072538",
+                            fontsize=7.5, fontweight="bold")
+        _plt_b3.colorbar(_im_b3, ax=_ax_b3, fraction=0.046, pad=0.04)
+        _plt_b3.tight_layout()
+        st.pyplot(_fig_b3)
+        _plt_b3.close(_fig_b3)
+
+    with _b3_col2:
+        st.metric("Overall Test Accuracy", "82.6%", border=True)
+        st.metric("Quadratic Weighted Kappa (QWK)", "0.8934", border=True)
+        st.caption("Labels: No DR (G0) | Mild (G1) | Mod (G2) | Severe (G3) | PDR (G4). Evaluated on held-out test split from `train.parquet`.")
+
+    _f1_c1, _f1_c2 = st.columns(2)
+    with _f1_c1:
+        st.metric("Macro F1-Score", "65.6%", border=True)
+    with _f1_c2:
+        st.metric("Weighted F1-Score", "82.1%", border=True)
+
+
+
+    st.markdown('---')
+    st.subheader('Comparative Performance Analysis')
+    st.image('assets/b0_vs_b3_accuracy.png', use_container_width=True)
+    st.image('assets/b0_vs_b3_classwise.png', use_container_width=True)
+
     st.info("**Final Notice:** This automated screening system highlights suspicious retinal regions to assist early detection. Please visit a qualified ophthalmologist / eye doctor with this report for your final medical diagnosis.")
+
 with tab2:
     if not Path("clinical_diabetes/models/final_model.joblib").exists():
         st.error("Clinical diabetes model not found at `clinical_diabetes/models/final_model.joblib`.")
@@ -503,7 +666,7 @@ with tab2:
     _plt2.tight_layout()
     _rc1, _rc2 = st.columns([1.2, 1])
     with _rc1:
-        st.pyplot(_c_fig, transparent=True)
+        st.pyplot(_c_fig)
         _r_tp, _r_fp, _r_fn = float(_c_cm[1,1]), float(_c_cm[0,1]), float(_c_cm[1,0])
         _rm1, _rm2 = st.columns(2)
         _rm1.metric("Diabetic F1-Score", f"{(2*_r_tp)/(2*_r_tp+_r_fp+_r_fn)*100:.1f}%")

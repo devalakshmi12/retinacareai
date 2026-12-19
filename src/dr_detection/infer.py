@@ -35,9 +35,22 @@ def predict_image(config_path: str | Path, checkpoint_path: str | Path, image_pa
     tensor = transform(image).unsqueeze(0)
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    model = create_model(cfg.model.name, cfg.data.num_classes, pretrained=False, drop_rate=cfg.model.drop_rate)
     checkpoint = torch.load(checkpoint_path, map_location=device)
-    model.load_state_dict(checkpoint["model_state"])
+    state_dict = checkpoint["model_state"] if isinstance(checkpoint, dict) and "model_state" in checkpoint else checkpoint
+
+    if any(k.startswith("features.") for k in state_dict.keys()):
+        import torch.nn as nn
+        from torchvision import models as tv_models
+        if "b3" in cfg.model.name.lower():
+            model = tv_models.efficientnet_b3(weights=None)
+        else:
+            model = tv_models.efficientnet_b0(weights=None)
+        in_features = model.classifier[-1].in_features
+        model.classifier = nn.Sequential(nn.Dropout(0.25), nn.Linear(in_features, cfg.data.num_classes))
+    else:
+        model = create_model(cfg.model.name, cfg.data.num_classes, pretrained=False, drop_rate=cfg.model.drop_rate)
+
+    model.load_state_dict(state_dict)
     model.to(device)
     model.eval()
 

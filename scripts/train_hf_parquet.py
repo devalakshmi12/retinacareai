@@ -131,24 +131,34 @@ def build_transforms(train: bool, image_size: int, preprocess: bool, enhance: bo
     )
 
 
-def create_efficientnet(num_classes: int, pretrained: bool, weights_path: str | None = None) -> nn.Module:
+def create_efficientnet(num_classes: int, pretrained: bool, weights_path: str | None = None, model_name: str = "efficientnet_b0") -> nn.Module:
+    model_name = model_name.lower()
+    if model_name == "efficientnet_b3":
+        factory = models.efficientnet_b3
+        weights_enum = models.EfficientNet_B3_Weights
+        label = "EfficientNet-B3"
+    else:
+        factory = models.efficientnet_b0
+        weights_enum = models.EfficientNet_B0_Weights
+        label = "EfficientNet-B0"
+
     if weights_path:
-        model = models.efficientnet_b0(weights=None)
+        model = factory(weights=None)
         state = torch.load(weights_path, map_location="cpu")
         if isinstance(state, dict) and "state_dict" in state:
             state = state["state_dict"]
         model.load_state_dict(state, strict=True)
-        print(f"Loaded ImageNet EfficientNet-B0 weights from {weights_path}")
+        print(f"Loaded ImageNet {label} weights from {weights_path}")
     else:
         try:
-            weights = models.EfficientNet_B0_Weights.DEFAULT if pretrained else None
-            model = models.efficientnet_b0(weights=weights)
+            weights = weights_enum.DEFAULT if pretrained else None
+            model = factory(weights=weights)
             if pretrained:
-                print("Loaded torchvision ImageNet EfficientNet-B0 weights")
+                print(f"Loaded torchvision ImageNet {label} weights")
         except Exception as exc:
             raise RuntimeError(
-                "ImageNet weights could not be loaded. Pass --weights-path with a local "
-                "EfficientNet-B0 ImageNet checkpoint, or use --no-pretrained for a smoke run."
+                f"ImageNet weights could not be loaded for {label}. Pass --weights-path with a local "
+                f"{label} ImageNet checkpoint, or use --no-pretrained for a smoke run."
             ) from exc
     in_features = model.classifier[-1].in_features
     model.classifier = nn.Sequential(nn.Dropout(0.25), nn.Linear(in_features, num_classes))
@@ -263,6 +273,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--parquet", default="data/raw/hf_aptos/train.parquet")
     parser.add_argument("--output-dir", default="artifacts/hf_efficientnet_b0_improved")
+    parser.add_argument("--model", default="efficientnet_b0", choices=["efficientnet_b0", "efficientnet_b3"])
     parser.add_argument("--epochs", type=int, default=25)
     parser.add_argument("--batch-size", type=int, default=64)
     parser.add_argument("--workers", type=int, default=4)
@@ -349,7 +360,7 @@ def main() -> None:
     )
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    model = create_efficientnet(5, pretrained=not args.no_pretrained, weights_path=args.weights_path)
+    model = create_efficientnet(5, pretrained=not args.no_pretrained, weights_path=args.weights_path, model_name=args.model)
     if args.freeze_epochs > 0 and not args.no_pretrained:
         set_backbone_trainable(model, False)
     if torch.cuda.device_count() > 1:
@@ -421,7 +432,7 @@ def main() -> None:
     (output_dir / "history.json").write_text(json.dumps(history, indent=2))
 
     state = torch.load(output_dir / "best_model.pt", map_location=device)["model_state"]
-    eval_model = create_efficientnet(5, pretrained=False).to(device)
+    eval_model = create_efficientnet(5, pretrained=False, model_name=args.model).to(device)
     eval_model.load_state_dict(state)
     test_loss, test_metrics = evaluate(eval_model, test_loader, device, criterion, tta=args.tta)
     test_metrics["test_loss"] = test_loss
