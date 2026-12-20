@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "EfficientNet diabetic retinopathy detection with fundus image quality rejection."
 readme = "README.md"
 requires-python = ">=3.9"
-authors = [{ name = "Zukhriddin" }]
+authors = [{ name = "devalakshmi12" }]
 dependencies = [
   "numpy>=1.23",
   "pandas>=1.5",
